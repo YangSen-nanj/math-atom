@@ -4,9 +4,8 @@
 
 无需安装开发环境，下载后解压即可使用。
 
-- 🌐 [下载网页版（Windows / macOS / Linux）](网页版下载链接)
-- 🪟 [下载 Windows 桌面版](Windows版下载链接)
-- 📦 [查看全部发布版本](全部版本链接)
+- 🌐 [下载网页版（Windows / macOS / Linux）](https://github.com/YangSen-nanj/math-atom/releases/download/campus-v0.9.2/Math-Atom-Campus-v0.9.2.html.zip)
+- 🪟 [下载 Windows 桌面版](https://github.com/YangSen-nanj/math-atom/releases/download/campus-v0.9.2/Math-Atom-Campus-v0.9.2-Windows-x64.zip)
 
 **从主定理出发，沿着证明读论文。**
 
