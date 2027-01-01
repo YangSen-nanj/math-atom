@@ -1,0 +1,247 @@
+{
+  "source": "通用方法 · 从局部推导到闭合",
+  "citation": "Math Atom 编写的通用推导。下方关联的文献卡用于核对具体方程所需的附加条件。",
+  "cards": [
+    {
+      "id": "FLOW-01",
+      "title": "能量估计之后，如何用 Grönwall 闭合",
+      "tags": [
+        "能量估计",
+        "能量不等式",
+        "能量法",
+        "耗散项",
+        "Gronwall",
+        "energy estimate",
+        "energy inequality",
+        "energy method",
+        "积分因子",
+        "integrating factor"
+      ],
+      "locator": "积分因子恒等式 · 可对读 TAO-01",
+      "cue": "测试方程后，右边又出现了待估的能量。先区分能吸收的高阶项和只能积分的低阶系数。",
+      "conditions": "$E\\ge0$ 绝对连续，$D\\ge0$ 可积。几乎处处有 $E'+D\\le aE+f$，$a,f\\ge0$ 且属于 $L^1(0,T)$。若要得到先验界，还需要能事先控制这两个积分。",
+      "steps": [
+        "先配对并积分分部，说明边界项为何消失。只要右端的 $\\theta D$ 满足 $\\theta<1$，便可移项，重新记剩余耗散为 $D$。",
+        "设 $A(t)=\\int_0^t a(s)\\,ds$。乘 $e^{-A(t)}$，乘积法则给出 $(e^{-A}E)'+e^{-A}D\\le e^{-A}f$。",
+        "积分至 $t$ 并乘回 $e^{A(t)}$。因为 $A$ 非降，对 $s\\le t$ 有 $e^{A(t)-A(s)}\\ge1$，故可保留未加权耗散。"
+      ],
+      "result": "$$E(t)+\\int_0^t D(s)\\,ds\\le e^{A(t)}\\left(E(0)+\\int_0^t f(s)\\,ds\\right).$$",
+      "boundary": "系数可以依赖解。若取 $a=E$，而另有低阶估计保证 $\\int E\\le C$，上述方法照样有效。若没有该界，右端依然含待估的量。例子 $E'=E^2$，$E(0)=1$，解 $E=(1-t)^{-1}$ 在 $t=1$ 爆破。",
+      "tip": "能量法先查输运抵消，用 Young 吸收小份耗散。若 $E'+D\\le aE+f$，各量非负，令 $A(t)=\\int_0^t a$。乘 $e^{-A}$ 积分后乘回 $e^{A(t)}$，因 $e^{A(t)-A(s)}\\ge1$ 得 $E+\\int_0^t D\\le e^{A(t)}(E_0+\\int_0^t f)$。允许 $a=E$，无需系数独立或小。若无另证的 $\\int E$ 上界，估计循环，不能闭合。",
+      "next": [
+        "FLOW-03",
+        "TAO-01",
+        "FLOW-07"
+      ]
+    },
+    {
+      "id": "FLOW-02",
+      "title": "差能量与唯一性",
+      "tags": [
+        "唯一性",
+        "差方程",
+        "差能量",
+        "解之差",
+        "连续依赖",
+        "uniqueness",
+        "continuous dependence",
+        "difference estimate"
+      ],
+      "locator": "双线性差分恒等式",
+      "cue": "两个解的非线性差要拆开，尽量让输运速度保留无散结构。",
+      "conditions": "不可压缩流，边界无通量或周期，正黏度 $\\nu$。假定差方程可用差 $w=u-v$ 测试，$\\|\\nabla v\\|_\\infty$ 时间可积。",
+      "steps": [
+        "写 $u\\cdot\\nabla u-v\\cdot\\nabla v=u\\cdot\\nabla w+w\\cdot\\nabla v$。",
+        "第一项与 $w$ 的配对为 $\\frac12\\int u\\cdot\\nabla |w|^2=0$。压强差因 $\\operatorname{div}w=0$ 及边界条件消失。",
+        "剩余项至多为 $\\|\\nabla v\\|_\\infty\\|w\\|_2^2$。取 $E=\\|w\\|_2^2$，对能量式乘二并用 Grönwall。"
+      ],
+      "result": "$\\|w(t)\\|_2^2\\le\\|w(0)\\|_2^2\\exp(2\\int_0^t\\|\\nabla v\\|_\\infty)$，同初值时差为零。",
+      "boundary": "不能在低正则弱解间无条件测试。若只有二维能量正则性，可改用 $L^4$ 插值和耗散吸收。",
+      "tip": "不可压流比较两解令 $w=u-v$，拆为 $u\\cdot\\nabla w+w\\cdot\\nabla v$。可用差测试且边界项消失时，无散使第一项抵消，余项估为 $\\|\\nabla v\\|_\\infty\\|w\\|_2^2$。确认系数时间可积再用 Grönwall。二维可另走 $L^4$ 插值吸收。",
+      "next": [
+        "FLOW-01",
+        "FLOW-03"
+      ]
+    },
+    {
+      "id": "FLOW-03",
+      "title": "把非线性项拆成小耗散与低阶项",
+      "tags": [
+        "Young 不等式",
+        "Young inequality",
+        "Young’s inequality",
+        "吸收",
+        "小参数",
+        "插值不等式",
+        "absorb",
+        "absorbed",
+        "epsilon Young",
+        "Gagliardo-Nirenberg",
+        "非线性估计"
+      ],
+      "locator": "加权 Young 不等式 · 可对读 HL16-05",
+      "cue": "插值后还含最高阶导数，应先算清它占耗散的几次幂。",
+      "conditions": "$X,Y\\ge0$，$0<\\theta<1$，$X$ 是左边已有的完整耗散。",
+      "steps": [
+        "若出现 $X^\\theta Y$，取共轭指数 $p=1/\\theta$ 与 $q=1/(1-\\theta)$。",
+        "将乘积分成 $(\\delta X)^\\theta$ 和 $\\delta^{-\\theta}Y$。由 Young 得 $\\theta\\delta X+(1-\\theta)\\delta^{-\\theta/(1-\\theta)}Y^q$。",
+        "取 $\\delta=\\varepsilon/\\theta$。有多项时分配各自的 $\\varepsilon$，使其总和小于左侧耗散系数。"
+      ],
+      "result": "$X^\\theta Y\\le\\varepsilon X+C_\\theta\\varepsilon^{-\\theta/(1-\\theta)}Y^{1/(1-\\theta)}$。剩余项需要独立可积性。",
+      "boundary": "$\\theta=1$ 时不存在这个有限共轭指数。还要检查插值的维数、端点和边界条件。",
+      "tip": "插值后若最高阶完整耗散为 $X$，乘积是 $X^\\theta Y$，$0<\\theta<1$，取共轭指数 $1/\\theta,1/(1-\\theta)$。估为 $\\varepsilon X+C_\\theta\\varepsilon^{-\\theta/(1-\\theta)}Y^{1/(1-\\theta)}$。小参数总和须小于左侧系数，并单查余项时间可积性。",
+      "next": [
+        "FLOW-01",
+        "HL16-05"
+      ]
+    },
+    {
+      "id": "FLOW-04",
+      "title": "严格改进先验界与延拓",
+      "tags": [
+        "bootstrap",
+        "连续性方法",
+        "延拓准则",
+        "先验界闭合",
+        "全局延拓",
+        "continuation criterion",
+        "continuity argument",
+        "先验假设",
+        "先验估计"
+      ],
+      "locator": "连续性与首次到达时刻 · 可对读 HL16-07",
+      "cue": "先暂定一个界，证明只要满足它就会自动得到更强的界。",
+      "conditions": "$F(t)$ 连续，$F(0)<M$。已证若 $F\\le M$ 在 $[0,t]$ 上成立，则 $F(t)\\le M-\\eta$，其中 $\\eta>0$ 与 $t$ 无关。",
+      "steps": [
+        "反设在解的存在区间内达到 $M$，由连续性取首次达到的时刻 $t_*$。",
+        "在 $[0,t_*]$ 应用改进估计得到 $F(t_*)\\le M-\\eta$，与首次达到矛盾。",
+        "对最大存在时间另查局部理论要求哪些范数有界、是否还须保持正性或相容性。"
+      ],
+      "result": "先验界在原存在区间内成立。若它控制了全部延拓准则，才能排除有限最大存在时间。",
+      "boundary": "只证明 $F(t)\\le M$ 没有产生矛盾。若改进依赖尚未证明的一致常数，估计可能循环。",
+      "tip": "连续性法先给出 $F(0)<M$，在假设 $F\\le M$ 的任意区间上推出严格改进 $F(t)\\le M-\\eta$。以首次达到 $M$ 的时刻反证。要推出全局存在，另查局部理论需要的全部范数和正性条件，不能只凭一个能量有界。",
+      "next": [
+        "HL16-07"
+      ]
+    },
+    {
+      "id": "FLOW-05",
+      "title": "用时间权重避开初始层",
+      "tags": [
+        "时间权重",
+        "时间加权",
+        "初始层",
+        "正时间光滑",
+        "time weighted",
+        "initial layer",
+        "time weight",
+        "smoothing estimate"
+      ],
+      "locator": "带权乘积法则 · 可对读 HL16-08",
+      "cue": "高阶能量只知时间可积，初始值却没有一致上界。",
+      "conditions": "$E,D,F\\ge0$，$E$ 在正时间局部绝对连续，$E'+D\\le F$，$E,tF$ 可积。",
+      "steps": [
+        "乘以 $t$，得到 $(tE)'+tD\\le E+tF$。",
+        "由 $E\\in L^1$ 可选 $s_j\\downarrow0$ 使 $s_jE(s_j)\\to0$，否则将出现不可积的 $c/s$ 下界。",
+        "从 $s_j$ 积到 $t$ 再令 $j\\to\\infty$，对非负耗散用单调收敛。"
+      ],
+      "result": "$tE(t)+\\int_0^t sD(s)\\,ds\\le\\int_0^t(E(s)+sF(s))\\,ds$。",
+      "boundary": "所得估计只能在离开零点后去权。若用 $t^m$，要验证新项 $mt^{m-1}E$ 可积。",
+      "tip": "若 $E'+D\\le F$ 且 $E$ 时间可积但初值无界，乘 $t$ 得 $(tE)'+tD\\le E+tF$。由非负 $E$ 的可积性可选 $s_j\\downarrow0$ 使 $s_jE(s_j)\\to0$，先从该点积分再传极限。要核对 $tF$ 可积，不能去权推至初时。",
+      "next": [
+        "HL16-08"
+      ]
+    },
+    {
+      "id": "FLOW-06",
+      "title": "强弱收敛如何通过乘积极限",
+      "tags": [
+        "通过极限",
+        "非线性极限",
+        "强弱收敛",
+        "强收敛",
+        "紧性",
+        "passing to the limit",
+        "weak convergence",
+        "strong convergence",
+        "Aubin-Lions",
+        "compactness"
+      ],
+      "locator": "对偶配对与 Hölder · 可对读 HL16-10",
+      "cue": "两个因子的弱收敛通常不足以识别乘积，需要明确哪一个能强收敛。",
+      "conditions": "$1<p<\\infty$，$q=p/(p-1)$。$f_n\\to f$ 强收敛于 $L^p$，$g_n\\rightharpoonup g$ 弱收敛于 $L^q$。",
+      "steps": [
+        "对有界测试函数 $\\phi$，拆开 $f_ng_n-fg=(f_n-f)g_n+f(g_n-g)$。",
+        "第一项积分由 $\\|\\phi\\|_\\infty\\|f_n-f\\|_p\\sup_n\\|g_n\\|_q$ 控制。弱收敛保证后一范数一致有界。",
+        "第二项用固定的 $\\phi f\\in L^p$ 测试弱收敛。"
+      ],
+      "result": "$f_ng_n\\rightharpoonup fg$ 在 $L^1$ 弱意义下成立。若前提仅在局部成立，先得局部结论。",
+      "boundary": "取 $f_n=g_n=\\sin(nx)$ 在 $(0,2\\pi)$ 中弱收敛于零，乘积却趋向 $1/2$（分布意义）。全空间紧性另需处理尾部。",
+      "tip": "传非线性极限时拆 $f_ng_n-fg=(f_n-f)g_n+f(g_n-g)$。若有共轭空间 $L^p,L^q$ 的强、弱收敛，首项用 Hölder 与弱列有界，次项用固定的 $\\phi f$ 测试。两列只有弱收敛一般不够，局部紧性不能直接给全空间结论。",
+      "next": [
+        "HL16-10"
+      ]
+    },
+    {
+      "id": "FLOW-07",
+      "title": "有对数损失时改用 Osgood 积分",
+      "tags": [
+        "Osgood",
+        "Bihari",
+        "对数损失",
+        "对数型 Gronwall",
+        "logarithmic Gronwall",
+        "log Gronwall",
+        "对数 Gronwall",
+        "分离变量"
+      ],
+      "locator": "分离变量与积分发散准则 · 可对读 TAO-08、HL16-09",
+      "cue": "增长率中含待估量的对数，不能把它当作已经可积的时间系数。",
+      "conditions": "$Y\\ge1$ 绝对连续，$Y'\\le a(t)\\Phi(Y)$，$a\\ge0$ 可积，$\\Phi$ 连续且严格为正。",
+      "steps": [
+        "定义 $H(x)=\\int_1^x ds/\\Phi(s)$，由链式法则 $(H(Y))'\\le a$。",
+        "若 $H(\\infty)=\\infty$，则可对有限上界应用 $H^{-1}$。",
+        "例如 $Y\\ge e$，在 $[e,\\infty)$ 取 $\\Phi(Y)=Y\\log Y$，把积分下限改为 $e$，原函数为 $\\log\\log Y$，最后反解。"
+      ],
+      "result": "$H(Y(t))\\le H(Y(0))+\\int_0^t a$。发散条件保证右端有限时有有限的能量界。",
+      "boundary": "若 $\\Phi(s)=s^{1+\\delta}$ 且 $\\delta>0$，积分尾部有限，不能仅由此排除有限时爆破。",
+      "tip": "若 $Y'\\le a(t)\\Phi(Y)$，$a$ 可积且 $\\Phi>0$ 连续，先除以 $\\Phi(Y)$，用链式法则控制 $\\int_{Y(0)}^{Y(t)}ds/\\Phi(s)$。要排除有限时爆破须检查无穷端积分发散。对 $Y\\ge e$ 和 $\\Phi(Y)=Y\\log Y$，直接控制 $\\log\\log Y$。",
+      "next": [
+        "TAO-08",
+        "HL16-09",
+        "FLOW-01"
+      ]
+    },
+    {
+      "id": "FLOW-08",
+      "title": "输运项的抵消与边界通量",
+      "tags": [
+        "无散输运",
+        "对流项",
+        "输运项",
+        "无散条件",
+        "分部积分",
+        "incompressibility",
+        "transport term",
+        "transport cancellation",
+        "divergence free",
+        "convective term",
+        "integration by parts"
+      ],
+      "locator": "乘积法则与散度定理 · 可对读 TAO-02",
+      "cue": "同一个量出现在输运导数和测试函数中，先把配对改写成平方的导数。",
+      "conditions": "向量场 $u$、标量或向量 $v$ 足够光滑，所在区域支持下列分部积分。",
+      "steps": [
+        "逐分量相乘求和得到 $(u\\cdot\\nabla v)\\cdot v=\\tfrac12u\\cdot\\nabla |v|^2$。",
+        "散度定理给出 $\\frac12\\int_{\\partial\\Omega}|v|^2u\\cdot n-\\frac12\\int_\\Omega |v|^2\\operatorname{div}u$。",
+        "先查边界项是否为零，再查无散性。带密度时对 $\\rho u$ 做同样的运算，并与时间导数的权重项合并。"
+      ],
+      "result": "无散且边界无通量时该配对积分为零。可压情形在有连续性方程时可保留带权动能结构。",
+      "boundary": "全空间要验证远场通量或截断余项。高阶微分后只消最高阶输运主项，交换子仍需估计。",
+      "tip": "对流项先用 $(u\\cdot\\nabla v)\\cdot v=u\\cdot\\nabla |v|^2/2$。积分后分别保留边界通量和 $-\\int |v|^2\\operatorname{div}u/2$。无散且无通量才直接抵消。带密度时用连续性方程与动能中的密度时间导数合并。高阶微分后还须估计交换子。",
+      "next": [
+        "TAO-02"
+      ]
+    }
+  ]
+}

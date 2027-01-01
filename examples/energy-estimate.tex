@@ -1,0 +1,46 @@
+% Math Atom. A small independent example for comparing explanations.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A forced transport equation with diffusion}
+\author{Math Atom}
+\date{}
+\begin{document}
+\maketitle
+Consider a smooth real solution on the flat torus $\mathbb T^2$ of
+\begin{equation}\label{eq:model}
+ u_t + b\cdot\nabla u-\nu\Delta u=c(t)u+f(x,t),\qquad u(0)=u_0,
+\end{equation}
+where $\nu>0$, the smooth drift satisfies $\operatorname{div} b=0$, and $c,f$ are smooth.
+All norms below are spatial $L^2$ norms.
+
+\begin{lemma}[Energy estimate]\label{lem:energy}
+Set $E=\|u\|_2^2$, $D=2\nu\|\nabla u\|_2^2$, $a=1+2\max(c,0)$ and $F=\|f\|_2^2$. Then
+\begin{equation}\label{eq:energy}
+ E'(t)+D(t)\le a(t)E(t)+F(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Test \eqref{eq:model} against $2u$. The transport term vanishes by periodicity and the divergence free condition.
+The result follows from $2\int fu\le F+E$.
+\end{proof}
+
+\begin{theorem}[Stability bound]\label{thm:bound}
+The data control both the final energy and the total dissipation on each finite interval. With the notation of Lemma~\ref{lem:energy}, let $A'(t)=a(t)$ with $A(0)=0$. Then
+\begin{equation}\label{eq:bound}
+ E(t)+\int_0^t D(s)\,ds
+ \le e^{A(t)}\left(E(0)+\int_0^t F(s)\,ds\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply the energy estimate of Lemma~\ref{lem:energy}.
+Multiplication of \eqref{eq:energy} by the integrating factor gives
+\begin{equation}\label{eq:weighted}
+ e^{-A(t)}E(t)+\int_0^t e^{-A(s)}D(s)\,ds
+ \le E(0)+\int_0^t e^{-A(s)}F(s)\,ds .
+\end{equation}
+Since $A$ is nondecreasing and $A(0)=0$, this implies \eqref{eq:bound}.
+\end{proof}
+\end{document}

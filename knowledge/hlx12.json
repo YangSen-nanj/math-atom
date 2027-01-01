@@ -1,0 +1,449 @@
+{
+  "source": "Huang、Li、Xin (2012) · 三维等熵可压缩 NS 的大振荡与真空",
+  "citation": "Xiangdi Huang, Jing Li, Zhouping Xin. Global Well-Posedness of Classical Solutions with Large Oscillations and Vacuum to the Three-Dimensional Isentropic Compressible Navier-Stokes Equations. Communications on Pure and Applied Mathematics 65 (2012), 549–585. https://doi.org/10.1002/cpa.21382",
+  "cards": [
+    {
+      "id": "HLX12-01",
+      "title": "用相对内能区分远场真空和正远场的小能量",
+      "tags": [
+        "小初始能量",
+        "大振荡",
+        "远场真空",
+        "相对内能",
+        "势能密度",
+        "large oscillations",
+        "potential energy density",
+        "small initial energy",
+        "far-field density"
+      ],
+      "locator": "刊页 549–552，式 (1.1)–(1.3)、(1.6)–(1.10) 与定理 1.1。刊页 558，式 (3.6)",
+      "cue": "初始密度可以在某处降到零，甚至有很大振荡，为何仍可以得到小的压强扰动？",
+      "conditions": "三维全空间等熵可压流，$P=a\\rho^\\gamma$，$a>0$，$\\gamma>1$，远场密度 $\\tilde\\rho\\ge0$。在有界密度区间内作比较，常数黏度满足式 (1.2)。",
+      "steps": [
+        "置 $G(\\rho)=\\rho\\int_{\\tilde\\rho}^{\\rho}(P(s)-P(\\tilde\\rho))s^{-2}\\,ds$，零点取连续延拓。由 $\\rho G'-G=P-P(\\tilde\\rho)$ 和连续性方程，内能的变化抵消动能方程中的压强功。",
+        "若 $\\tilde\\rho=0$，则 $G=P/(\\gamma-1)$。若 $\\tilde\\rho>0$，在平衡点附近用二阶展开，在其余紧区间用严格凸性，得 $G\\asymp|\\rho-\\tilde\\rho|^2$。",
+        "两种情形均有 $|P-P(\\tilde\\rho)|^2\\le C G$。对真空远场用 $P^2\\le\\|P\\|_\\infty P$，对正远场用有界区间上的 Lipschitz 性。"
+      ],
+      "result": "初始能量 $C_0=\\int(\\rho_0|u_0|^2/2+G(\\rho_0))$ 小，给出 $\\sup_t\\|P-P(\\tilde\\rho)\\|_2^2+\\int_0^T\\|\\nabla u\\|_2^2\\,dt\\le CC_0$。",
+      "boundary": "没有密度正下界时，带权动能不能控制 $\\|u\\|_2$。定理仍要求初始密度上界、正则性、相容条件及 $\\|u_0\\|_{\\dot H^\\beta}\\le M$，其中 $1/2<\\beta\\le1$。小量阈值依赖 $M$。",
+      "tip": "三维等熵流允许局部真空。远场为零时 $G=P/(\\gamma-1)$，正远场且密度有界时 $G\\asymp|\\rho-\\tilde\\rho|^2$。两者均给出压强扰动的 $L^2$ 小量。小总能量不保证密度逐点接近平衡。仅凭带权动能与密度上界不能推出无权速度小，另查正远场与初值正则性。",
+      "next": [
+        "HLX12-02",
+        "HLX12-03",
+        "HLX12-05"
+      ]
+    },
+    {
+      "id": "HLX12-02",
+      "title": "在全空间用通量和涡量恢复速度梯度的六次可积性",
+      "tags": [
+        "有效黏性通量",
+        "涡量",
+        "远场压强",
+        "散度旋度估计",
+        "拉梅算子",
+        "effective viscous flux",
+        "vorticity",
+        "elliptic system",
+        "material derivative"
+      ],
+      "locator": "刊页 556，引理 2.3，式 (2.4)–(2.9)",
+      "cue": "尚无 $\\nabla\\rho$ 界，却要由加速度估计 $\\|\\nabla u\\|_6$ 或 $\\|\\nabla u\\|_4$。",
+      "conditions": "三维全空间，速度趋零、密度趋 $\\tilde\\rho$，常数黏度 $\\mu>0$、$2\\mu+\\lambda>0$。以下各范数有限。记 $D_t=\\partial_t+u\\cdot\\nabla$，$\\dot u=D_tu$，$Q=P-P(\\tilde\\rho)$。",
+      "steps": [
+        "定义 $F=(2\\mu+\\lambda)\\operatorname{div}u-Q$ 与 $\\omega=\\nabla\\times u$。动量方程取散度及旋度得 $\\Delta F=\\operatorname{div}(\\rho\\dot u)$，$\\mu\\Delta\\omega=\\nabla\\times(\\rho\\dot u)$。",
+        "用全空间椭圆估计和三维 Sobolev 不等式，$\\|F\\|_6+\\|\\omega\\|_6\\le C\\|\\rho\\dot u\\|_2$。密度有上界时再用 $\\|\\rho\\dot u\\|_2\\le\\|\\rho\\|_\\infty^{1/2}\\|\\sqrt\\rho\\dot u\\|_2$。",
+        "由散度与旋度恢复 $\\nabla u$，得到 $\\|\\nabla u\\|_6\\le C(\\|\\rho\\dot u\\|_2+\\|Q\\|_6)$。再在 $L^2$ 和 $L^6$ 之间插值。"
+      ],
+      "result": "$2\\le p\\le6$ 时，令 $\\theta=3/2-3/p$，有 $\\|\\nabla u\\|_p\\le C\\|\\nabla u\\|_2^{1-\\theta}(\\|\\rho\\dot u\\|_2+\\|Q\\|_6)^\\theta$。",
+      "boundary": "与二维变体积黏度的周期问题不同，这里减去远场压强，无须估算通量均值。不得直接把散度旋度的奇异积分估计取到 $p=\\infty$。",
+      "tip": "三维全空间常黏度下，令 $Q=P-P(\\tilde\\rho)$，$F=(2\\mu+\\lambda)\\operatorname{div}u-Q$。用散度和旋度消去压强梯度，椭圆估计接 Sobolev 得 $\\|\\nabla u\\|_6\\lesssim\\|\\rho\\dot u\\|_2+\\|Q\\|_6$。勿漏掉恢复散度时的压强项。",
+      "next": [
+        "HLX12-07",
+        "HLX12-08",
+        "HLX12-11"
+      ]
+    },
+    {
+      "id": "HLX12-03",
+      "title": "把压强功写成修正梯度能量的时间导数",
+      "tags": [
+        "压强功",
+        "压强输运",
+        "修正能量",
+        "时间权重",
+        "物质导数测试",
+        "pressure transport",
+        "material derivative",
+        "time-weighted",
+        "Hoff estimate"
+      ],
+      "locator": "刊页 557–560，式 (3.1)、(3.6)–(3.7)、(3.9)–(3.14)",
+      "cue": "以 $\\dot u$ 测试动量方程时，$\\nabla P$ 缺少可用估计，初始速度梯度又未必小。",
+      "conditions": "三维全空间光滑等熵流，$0\\le\\rho\\le2\\bar\\rho$，常数黏度满足式 (1.2)。设 $Q=P-P(\\tilde\\rho)$，$d=\\operatorname{div}u$，$\\dot u=u_t+u\\cdot\\nabla u$，$\\sigma=\\min(1,t)$。",
+      "steps": [
+        "计算 $-\\int\\sigma\\dot u\\cdot\\nabla P$。对速度时间导数部分先分部，再提取 $(\\sigma\\int Qd)'$，剩下 $-\\sigma\\int P_t d-\\sigma'\\int Qd$。",
+        "用 $P_t+u\\cdot\\nabla P+\\gamma P d=0$。其中的输运项与 $\\dot u$ 的对流部分合并分部，含压强导数的项消失，留下可由 $C\\sigma\\|\\nabla u\\|_2^2$ 控制的项。",
+        "黏性项分部后主项构成 $B=\\mu\\|\\nabla u\\|_2^2/2+(\\lambda+\\mu)\\|d\\|_2^2/2-\\int Qd$，对流余项至多 $C\\sigma\\int|\\nabla u|^3$。",
+        "由 $\\|Q\\|_2^2\\le CC_0$ 得 $B\\ge\\mu\\|\\nabla u\\|_2^2/4-CC_0$。权重导数只在初始时段出现，用基本能量处理，且 $\\sigma(0)=0$。"
+      ],
+      "result": "$A_1=\\sup_{t\\le T}\\sigma\\|\\nabla u\\|_2^2+\\int_0^T\\sigma\\|\\sqrt\\rho\\dot u\\|_2^2\\,dt\\le CC_0+C\\int_0^T\\sigma\\|\\nabla u\\|_3^3\\,dt$。",
+      "boundary": "修正量 $B$ 本身未必非负。去掉初始权重会重新引入 $\\|\\nabla u_0\\|_2^2$，不能默认它和初始能量同阶。",
+      "tip": "等熵流以 $\\sigma\\dot u$ 测试时，先从压强功提取 $(\\sigma\\int(P-P_\\infty)\\operatorname{div}u)'$。用压强输运式抵消对流中的压强梯度，交叉项由压强扰动的 $L^2$ 小量吸收。取 $\\sigma=\\min(1,t)$ 消去初值项，仍需单独估计加权三次项。",
+      "next": [
+        "HLX12-04",
+        "HLX12-08"
+      ]
+    },
+    {
+      "id": "HLX12-04",
+      "title": "对动量施加守恒型输运算子以控制加速度梯度",
+      "tags": [
+        "守恒型输运",
+        "加速度梯度",
+        "物质导数",
+        "真空加权",
+        "时间三次权重",
+        "material acceleration",
+        "conservative transport",
+        "weighted estimates"
+      ],
+      "locator": "刊页 557–558、560–561，式 (3.2)、(3.8)、(3.15)–(3.19)",
+      "cue": "真空处无法除以 $\\rho$，又要把 $\\sqrt\\rho\\dot u$ 的时间积分提升为带时间权重的逐时上界。",
+      "conditions": "三维常黏度等熵流，光滑解满足 $0\\le\\rho\\le2\\bar\\rho$，有基本能量界和 $A_1$ 界。记 $\\sigma=\\min(1,t)$，$\\dot u=u_t+u\\cdot\\nabla u$。",
+      "steps": [
+        "对 $\\rho\\dot u$ 所在等式逐分量施加 $\\mathcal L f=f_t+\\operatorname{div}(uf)$。连续性方程给出 $\\mathcal L(\\rho\\dot u^j)=\\rho D_t\\dot u^j$，全程不除以密度。",
+        "乘 $\\sigma^m\\dot u^j$，积分求和。左边得到 $\\frac12(\\sigma^m\\int\\rho|\\dot u|^2)'-\\frac m2\\sigma^{m-1}\\sigma'\\int\\rho|\\dot u|^2$。",
+        "压强项用输运式和分部积分控制。黏性项给出 $\\sigma^m\\|\\nabla\\dot u\\|_2^2$ 型耗散。交换导数产生的 $\\sigma^m\\int|\\nabla\\dot u||\\nabla u|^2$ 用 Young 吸收后留下四次项。",
+        "取 $m=3$，由 $\\sigma^2\\sigma'\\le\\sigma$，权重导数项的时间积分由 $A_1$ 控制。"
+      ],
+      "result": "$A_2=\\sup_{t\\le T}\\sigma^3\\|\\sqrt\\rho\\dot u\\|_2^2+\\int_0^T\\sigma^3\\|\\nabla\\dot u\\|_2^2\\,dt\\le C(C_0+A_1)+C\\int_0^T\\sigma^3\\|\\nabla u\\|_4^4\\,dt$。",
+      "boundary": "带权加速度的逐时界不意味着 $\\dot u$ 的无权 $L^2$ 界。用普通物质导数作用于乘积会留下密度导数，必须计入散度修正。",
+      "tip": "有真空时对动量施加 $\\partial_t+\\operatorname{div}(u\\,\\cdot)$，用连续性方程把 $\\rho\\dot u$ 化为 $\\rho D_t\\dot u$。乘 $\\sigma^3\\dot u$ 后，权重导数项归入前一级加权耗散。交换导数的余项用 Young 吸收，留下 $\\sigma^3\\|\\nabla u\\|_4^4$ 待估。",
+      "next": [
+        "HLX12-05",
+        "HLX12-07",
+        "HLX12-08"
+      ]
+    },
+    {
+      "id": "HLX12-05",
+      "title": "固定输运系数后插值，找出初始层的分数时间权重",
+      "tags": [
+        "初始层",
+        "分数阶初值",
+        "齐次Sobolev空间",
+        "线性分解",
+        "加权插值",
+        "Stein-Weiss",
+        "Stein–Weiss",
+        "solution operator",
+        "initial layer"
+      ],
+      "locator": "刊页 561–564，引理 3.3，式 (3.20)–(3.32)",
+      "cue": "基本能量很小，$\\|\\nabla u_0\\|_2$ 却可能很大。怎样只让初始层的估计常数依赖 $\\|u_0\\|_{\\dot H^\\beta}\\le M$？",
+      "conditions": "在 $0<t\\le\\tau=\\min(1,T)$ 上，满足式 (3.4) 的暂定界，特别是带密度的速度三阶矩小。$1/2<\\beta\\le1$，$C_0$ 足够小。固定已知光滑解的 $\\rho,u$ 作为线性问题的系数。",
+      "steps": [
+        "令 $Lw=\\rho D_tw-\\mu\\Delta w-(\\mu+\\lambda)\\nabla\\operatorname{div}w$。分解 $u=w_1+w_2$，其中 $Lw_1=0$ 且初值为 $u_0$，$Lw_2=-\\nabla P$ 且初值为零。",
+        "对齐次问题定义 $E_s(w)=\\sup_{0<t\\le\\tau}t^s\\|\\nabla w\\|_2^2+\\int_0^\\tau t^s\\|\\sqrt\\rho D_tw\\|_2^2\\,dt$。以 $w_{1t}$ 测试，用速度三阶矩小量和椭圆估计吸收对流，得 $E_0(w_1)\\lesssim\\|\\nabla u_0\\|_2^2$。",
+        "乘时间权重并用低阶能量控制权重导数，得 $E_1(w_1)\\lesssim\\|u_0\\|_2^2$。对初值到解的线性映射作带权插值，得 $E_{1-\\beta}(w_1)\\lesssim\\|u_0\\|_{\\dot H^\\beta}^2$。",
+        "单独用压强交叉项与通量估计得 $E_0(w_2)\\lesssim C_0^{1/3}$。相加后在加速度不等式 (3.19) 取 $m=2-\\beta$，其权重导数正好接上前一级。",
+        "令 $Y=\\sup_{0<t\\le\\tau}t^{2-\\beta}\\|\\sqrt\\rho\\dot u\\|_2^2$。四次余项用式 (2.9) 拆开，主项中可提取 $t^{(2\\beta-1)/2}E_{1-\\beta}(u)^{1/2}Y^{1/2}$，余下 $t^{1-\\beta}\\|\\sqrt\\rho\\dot u\\|_2^2$ 可积。于是 $Y\\le C+C\\sqrt Y$，可以吸收。"
+      ],
+      "result": "$E_{1-\\beta}(u)\\le C$，且 $\\sup_{0<t\\le\\tau}t^{2-\\beta}\\|\\sqrt\\rho\\dot u\\|_2^2+\\int_0^\\tau t^{2-\\beta}\\|\\nabla\\dot u\\|_2^2\\,dt\\le C$。两界只要求有界，无须随 $C_0$ 趋零。",
+      "boundary": "插值的是固定系数、齐次方程的解算子。直接插值非线性解的两个范数上界会留下 $\\|u_0\\|_2^{1-\\beta}\\|\\nabla u_0\\|_2^\\beta$，它未必受给定的分数阶范数控制。",
+      "tip": "要从 $\\dot H^\\beta$ 初值取得 $t^{1-\\beta}$ 权重，先固定密度和输运速度，把零初值压强响应分出去。齐次解算子对初值线性，才可对无权和带 $t$ 权的端点估计作 Stein–Weiss 插值。用三阶矩小量吸收对流后，再以 $t^{2-\\beta}$ 估加速度。",
+      "next": [
+        "HLX12-06",
+        "HLX12-08",
+        "HLX12-09"
+      ]
+    },
+    {
+      "id": "HLX12-06",
+      "title": "从带密度的三阶速度矩读出正则性门槛",
+      "tags": [
+        "三阶速度矩",
+        "三次动量",
+        "初始层",
+        "加权动能",
+        "可积指数",
+        "cubic velocity",
+        "weighted kinetic energy",
+        "initial layer",
+        "large oscillations"
+      ],
+      "locator": "刊页 557–558 与 564–565，式 (3.3)–(3.5)，引理 3.4，式 (3.33)–(3.35)",
+      "cue": "控制初始层时借用了 $\\int\\rho|u|^3$ 小，怎样证明这一前提可以严格改善？",
+      "conditions": "设 $\\tau=\\min(1,T)$，$\\delta=(2\\beta-1)/(4\\beta)$，$1/2<\\beta\\le1$。在命题 3.1 的暂定界下已有基本耗散与引理 3.3 的初始层估计。",
+      "steps": [
+        "由 $\\dot H^\\beta\\hookrightarrow L^{6/(3-2\\beta)}$ 和初始密度上界，对带密度积分作 Hölder 插值，得 $\\int\\rho_0|u_0|^3\\le C C_0^{3\\delta}\\|u_0\\|_{\\dot H^\\beta}^{3/(2\\beta)}$。",
+        "以 $3|u|u$ 测试动量方程。连续性方程合并惯性项，黏性项与压强项分部后，用椭圆估计将主要余项化为 $\\|\\nabla u\\|_2^{5/2}\\|\\rho\\dot u\\|_2^{1/2}$。",
+        "保留 $\\|\\nabla u\\|_2^{4\\delta}$ 交给基本耗散，其余因子用 $t^{1-\\beta}$ 加权逐时界和积分界。时间 Hölder 后须积分 $t^{-q}$，其中 $q=2(3-4\\delta)(1-\\beta)/(3-8\\delta)=1-\\beta(2\\beta-1)/(2-\\beta)<1$。",
+        "基本耗散贡献 $C_0^{2\\delta}$，压强项和初始值也至多同阶。缩小 $C_0$，使 $CC_0^{2\\delta}\\le C_0^\\delta$。"
+      ],
+      "result": "$A_3(\\tau)=\\sup_{0\\le t\\le\\tau}\\int\\rho|u|^3\\le C_0^\\delta$，把暂定值 $2C_0^\\delta$ 改善了一半。",
+      "boundary": "$\\beta=1/2$ 时 $\\delta=0$ 且 $q=1$，小量和时间可积余地同时消失。此论证只需在初始时段控制三阶矩。",
+      "tip": "为改善三维流初始层的 $\\int\\rho|u|^3$ 界，以 $3|u|u$ 测试。令 $\\delta=(2\\beta-1)/(4\\beta)$，保留 $\\|\\nabla u\\|_2^{4\\delta}$ 从基本耗散取小量，其余用分数时间权重。必须检查 $\\beta>1/2$，否则时间积分达到对数发散端点。",
+      "next": [
+        "HLX12-08",
+        "HLX12-09"
+      ]
+    },
+    {
+      "id": "HLX12-07",
+      "title": "用压强输运方程产生四次耗散",
+      "tags": [
+        "压强扰动",
+        "压强输运方程",
+        "四次耗散",
+        "有效黏性通量",
+        "压力四次方",
+        "pressure perturbation",
+        "pressure equation",
+        "effective viscous flux"
+      ],
+      "locator": "刊页 566–567，式 (3.38)–(3.43)",
+      "cue": "散度旋度分解后剩下 $\\int_0^T\\sigma^3\\|P-P(\\tilde\\rho)\\|_4^4\\,dt$。逐时有界会引入因子 $T$，如何取得一致界？",
+      "conditions": "三维等熵流，$\\gamma>1$，$Q=P-P_\\infty$，$P_\\infty=P(\\tilde\\rho)$，$F=(2\\mu+\\lambda)\\operatorname{div}u-Q$，$\\sigma=\\min(1,t)$。已有密度暂定上界、基本能量及式 (3.39) 的通量与涡量加权四次界。",
+      "steps": [
+        "将 $D_tQ+\\gamma(Q+P_\\infty)\\operatorname{div}u=0$ 乘 $3Q^2$ 并积分。输运项分部贡献 $-\\int Q^3\\operatorname{div}u$，故合并后的系数是 $3\\gamma-1$。",
+        "只在 $(3\\gamma-1)\\int Q^3\\operatorname{div}u$ 中代入 $\\operatorname{div}u=(F+Q)/(2\\mu+\\lambda)$，得到正项 $\\frac{3\\gamma-1}{2\\mu+\\lambda}\\|Q\\|_4^4$。",
+        "对 $\\int Q^3F$ 与 $P_\\infty\\int Q^2\\operatorname{div}u$ 用 Young，少量 $\\|Q\\|_4^4$ 移到左边，右边保留 $\\|F\\|_4^4$ 与 $\\|\\nabla u\\|_2^2$。",
+        "乘 $\\sigma^3$ 后对时间积分。端点和权重导数项由 $\\int|Q|^3\\le\\|Q\\|_\\infty\\|Q\\|_2^2\\le CC_0$ 处理，权重导数只支撑于首个单位时段。"
+      ],
+      "result": "$\\int_0^T\\sigma^3\\|Q\\|_4^4\\,dt\\le CC_0$，从而速度梯度的同权四次项也由 $CC_0$ 控制。",
+      "boundary": "正远场时 $\\int Q^3$ 可以为负，不能把它直接当正能量丢掉。不可把有符号的三次幂替成绝对值三次幂后沿用相同推导。",
+      "tip": "等熵压强扰动 $Q=P-P_\\infty$ 的输运式乘 $3Q^2$。空间分部后系数为 $3\\gamma-1$，再代入 $\\operatorname{div}u=(F+Q)/(2\\mu+\\lambda)$ 得正的四次项。含 $P_\\infty$ 的项另用 Young。端点的 $\\int Q^3$ 有符号，需取绝对值估计。",
+      "next": [
+        "HLX12-08",
+        "HLX12-12"
+      ]
+    },
+    {
+      "id": "HLX12-08",
+      "title": "把三次项按初始层分段，严格改善两级加权能量",
+      "tags": [
+        "连续性论证",
+        "先验假设",
+        "加权能量",
+        "三次项",
+        "四次项",
+        "bootstrap",
+        "a priori estimates",
+        "continuity argument",
+        "weighted energy"
+      ],
+      "locator": "刊页 557–558、565–568，命题 3.1，引理 3.5，式 (3.36)–(3.45)",
+      "cue": "为何在 $A_1+A_2\\le2C_0^{1/2}$ 的假设下推导估计，最后没有循环论证？",
+      "conditions": "记 $\\sigma=\\min(1,t)$。$A_1$ 控制加权速度梯度和加速度积分，$A_2$ 控制更高一级加权加速度与其梯度。暂定式 (3.4) 全部成立，已有初始层界，$C_0\\le1$。",
+      "steps": [
+        "引理 3.2 将 $A_1+A_2$ 归结为 $C_0$、$\\int_0^T\\sigma^3\\|\\nabla u\\|_4^4\\,dt$ 和 $\\int_0^T\\sigma\\|\\nabla u\\|_3^3\\,dt$。",
+        "通量与涡量四次积分由 $C(A_1^{1/2}+C_0^{1/2})A_2^{1/2}A_1$ 控制，代入暂定界得 $O(C_0)$。由压强输运式补齐压强四次项，再恢复速度梯度。",
+        "在 $t\\ge1$，用 $x^3\\le x^2+x^4$ 接基本耗散与上述四次界。在 $t<1$，从三次项提取 $\\sup t^{(1-\\beta)/2}\\|\\nabla u\\|_2$，剩余权重 $t^{(2\\beta-1)/4}\\le1$，另两因子按 $4,4/3$ 用时间 Hölder 得 $CA_1^{3/4}C_0^{1/4}+CC_0$。",
+        "代入暂定界，指数为 $3/8+1/4=5/8>1/2$。选 $C_0$ 使 $CC_0^{1/8}\\le1$，即有严格改善。"
+      ],
+      "result": "$A_1+A_2\\le C_0^{1/2}$。配合三阶矩和密度上界的同步改善，连续性排除首次达到暂定边界。",
+      "boundary": "在 $t<1$，四次项携带 $\\sigma^3$，直接用二次和四次项插值只给 $\\sigma^{3/2}$，不足以控制 $\\sigma$ 权重。高阶正则性及延拓还需另外证明。",
+      "tip": "若暂定 $A_1+A_2\\le2C_0^{1/2}$，先估通量和压强的加权四次项。三次项在 $t\\ge1$ 用二次与四次耗散，在初始层另提取分数阶加权上界，得 $A_1^{3/4}C_0^{1/4}=O(C_0^{5/8})$。指数严格大于 $1/2$ 才能用小能量改善暂定界。",
+      "next": [
+        "HLX12-09",
+        "HLX12-10"
+      ]
+    },
+    {
+      "id": "HLX12-09",
+      "title": "初始层沿粒子轨道估通量增量，允许密度为零",
+      "tags": [
+        "Zlotnik不等式",
+        "短时间密度上界",
+        "初始层",
+        "真空轨道",
+        "有效黏性通量",
+        "Zlotnik inequality",
+        "particle path",
+        "upper bound of density",
+        "small time"
+      ],
+      "locator": "刊页 556–557、568–569，引理 2.4、3.6 与式 (3.46)",
+      "cue": "通量在零时刻附近可能很大，如何不取 $\\log\\rho$ 也能取得逐点密度上界？",
+      "conditions": "记 $k=2\\mu+\\lambda$，$F=k\\operatorname{div}u-P+P(\\tilde\\rho)$。在 $[0,\\tau]$，$\\tau=\\min(1,T)$，有暂定密度界、引理 3.3 的两级加权估计和 $A_1\\le C_0^{1/2}$。设 $\\rho_0\\le\\bar\\rho$，$\\bar\\rho\\ge\\tilde\\rho+1$。设 $1/2<\\beta\\le1$，初始能量 $C_0$ 充分小。",
+      "steps": [
+        "沿 $X'=u(X,t)$ 写 $y=\\rho(X,t)$，得 $y'=g(y)+b'$，其中 $g(y)=-ay(y^\\gamma-\\tilde\\rho^\\gamma)/k$，$b'=-yF(X,t)/k$。当 $y\\ge\\tilde\\rho$ 时 $g(y)\\le0$。",
+        "令 $U=\\|\\sqrt\\rho\\dot u\\|_2$，$V=\\|\\nabla\\dot u\\|_2$。由 $\\|F\\|_\\infty\\lesssim\\|F\\|_6^{1/2}\\|\\nabla F\\|_6^{1/2}\\lesssim U^{1/2}V^{1/2}$，用 $\\int_0^\\tau t^{2-\\beta}V^2\\,dt$ 后只须估 $J=\\int_0^\\tau t^{-(2-\\beta)/3}U^{2/3}\\,dt$。",
+        "令 $\\delta=(2\\beta-1)/(4\\beta)$。将被积函数拆为 $t^{-s}(t^{2-\\beta}U^2)^{1/3-\\delta}(tU^2)^\\delta$，其中 $s=(2-\\beta)(2/3-\\delta)+\\delta$。因 $1-\\delta-s=(2\\beta-1)/12>0$，有 $s/(1-\\delta)<1$，故 $J\\le CA_1^\\delta$。",
+        "任意子区间上 $|\\Delta b|\\le CJ^{3/4}\\le CC_0^{3\\delta/8}$。在 Zlotnik 比较中取线性增长率 $N_1=0$、阈值 $\\tilde\\rho$。"
+      ],
+      "result": "$\\sup_{t\\le\\tau}\\|\\rho(t)\\|_\\infty\\le\\bar\\rho+CC_0^{3\\delta/8}\\le3\\bar\\rho/2$，无需正下界。",
+      "boundary": "通量必须沿同一条轨道积分，随后才用空间上确界控制。若 $\\beta=1/2$，这里的时间 Hölder 失去可积余量。",
+      "tip": "真空附近不要取 $\\log\\rho$。沿粒子轨道写 $D_t\\rho=-\\rho(P-P_\\infty+F)/(2\\mu+\\lambda)$。初始层将 $\\|F\\|_\\infty$ 插值为通量和通量梯度的六次范数，再合用两级时间权重取得小增量。要求 $\\beta>1/2$，此段 Zlotnik 比较可取零增长率。",
+      "next": [
+        "HLX12-10"
+      ]
+    },
+    {
+      "id": "HLX12-10",
+      "title": "后期允许通量增量线性增长，用压强阻尼抵消",
+      "tags": [
+        "Zlotnik不等式",
+        "一致密度上界",
+        "压强阻尼",
+        "大时间",
+        "特征线",
+        "Zlotnik inequality",
+        "uniform upper bound",
+        "density bound",
+        "effective viscous flux"
+      ],
+      "locator": "刊页 556–557、569–570，引理 2.4、3.6 与式 (3.46)–(3.48)",
+      "cue": "后期仅能证明 $\\|F\\|_\\infty$ 的某个高次幂对时间可积，怎样避免把密度上界做成随 $T$ 增长的量？",
+      "conditions": "$T>1$，$\\rho(1)\\le3\\bar\\rho/2$，$\\bar\\rho\\ge\\tilde\\rho+1$，暂定 $\\rho\\le2\\bar\\rho$。沿轨道写 $y'=-ay(y^\\gamma-\\tilde\\rho^\\gamma)/k+b'$，$b'=-yF/k$，$k=2\\mu+\\lambda$，$A_1+A_2\\le C_0^{1/2}$。",
+      "steps": [
+        "三维插值给出 $\\|F\\|_\\infty^{8/3}\\le C\\|F\\|_2^{2/3}\\|\\nabla F\\|_6^2$。后期时间权重为一，故 $\\sup_{t\\ge1,\\,t\\le T}\\|F\\|_2^{2/3}\\le CC_0^{1/6}$，且 $\\int_1^T\\|\\nabla F\\|_6^2\\,dt\\le C\\int_1^T\\|\\nabla\\dot u\\|_2^2\\,dt\\le CC_0^{1/2}$。",
+        "对任意 $1\\le t_1<t_2\\le T$ 使用 Young，使 $|b(t_2)-b(t_1)|\\le(a/k)(t_2-t_1)+CC_0^{2/3}$。线性部分的斜率指定为 $N_1=a/k$。",
+        "当 $y\\ge\\tilde\\rho+1$ 时，$y(y^\\gamma-\\tilde\\rho^\\gamma)\\ge1$。压强漂移至多 $-N_1$，故在超过阈值的每段时间里恰能抵消线性增长。"
+      ],
+      "result": "Zlotnik 比较给出 $y(t)\\le\\max(3\\bar\\rho/2,\\tilde\\rho+1)+CC_0^{2/3}\\le7\\bar\\rho/4$。选小能量后严格改善暂定密度界。",
+      "boundary": "只估计从固定起点积到 $t$ 的增量不够，比较论证要从最近一次越过阈值的时刻开始。三维常黏度下直接比较密度，无需二维周期问题的交换子表示。",
+      "tip": "后期用三维插值 $\\|F\\|_\\infty^{8/3}\\lesssim\\|F\\|_2^{2/3}\\|\\nabla F\\|_6^2$。Young 将轨道增量分成小常数与线性项，斜率取 $a/(2\\mu+\\lambda)$。密度超过 $\\tilde\\rho+1$ 时压强漂移抵消该斜率。Zlotnik 需要任意子区间的增量界。",
+      "next": [
+        "HLX12-11",
+        "HLX12-12"
+      ]
+    },
+    {
+      "id": "HLX12-11",
+      "title": "用三维 BKM 对数估计切断密度梯度与速度梯度的相互依赖",
+      "tags": [
+        "密度梯度",
+        "速度梯度",
+        "BKM不等式",
+        "对数型Gronwall",
+        "相容条件",
+        "Beale-Kato-Majda",
+        "logarithmic inequality",
+        "gradient of density"
+      ],
+      "locator": "刊页 557、570–572，引理 2.5、3.7，式 (2.12)、(3.49)–(3.61)",
+      "cue": "对连续性方程求导需要 $\\int\\|\\nabla u\\|_\\infty$，直接由动量方程估它又会出现未知的 $\\|\\nabla\\rho\\|_6$。",
+      "conditions": "三维全空间，有限时间 $[0,T]$，密度上界已证。初始梯度有界，相容条件 (1.9) 控制加权初始加速度。已由式 (3.49) 得 $\\nabla\\dot u\\in L^2_tL^2_x$。",
+      "steps": [
+        "对连续性方程求导，用常系数 Lamé 估计控制 $\\|\\nabla^2u\\|_6$。令 $f=e+\\|\\nabla\\rho\\|_6$，$V=\\|\\nabla\\dot u\\|_2$，得到 $f'\\le C(1+\\|\\nabla u\\|_\\infty)f+CV$。",
+        "设 $H=\\|\\operatorname{div}u\\|_\\infty+\\|\\omega\\|_\\infty$。BKM 型不等式与 $\\|\\nabla^2u\\|_6\\lesssim V+\\|\\nabla\\rho\\|_6$ 给出 $\\|\\nabla u\\|_\\infty\\le C+CH(\\log(e+V)+\\log f)$。",
+        "用通量和涡量的 $L^2$ 界、梯度的 $L^6$ 界及密度上界，得 $\\int_0^T H^2\\,dt\\le C(T)+C\\int_0^T V^2\\,dt$。于是 $g=1+H\\log(e+V)+V$ 可积。",
+        "将第一式除以 $f$，得到 $(\\log f)'\\le Cg(1+\\log f)$。对 $\\log f$ 使用 Gronwall，再回代 BKM 估计，最后处理密度梯度的 $L^2$ 范数。"
+      ],
+      "result": "$\\sup_{t\\le T}\\|\\nabla\\rho\\|_{L^2\\cap L^6}+\\int_0^T\\|\\nabla u\\|_\\infty\\,dt\\le C(T)$，常数可以依赖高阶初值。",
+      "boundary": "此界随有限时间窗变化。若只知道零时刻退化的加权耗散，应先补无权加速度界，或从正时刻开始，不能假定 $V\\in L^2(0,T)$。",
+      "tip": "三维可压流先证通量和涡量在 $L^2_tL^\\infty_x$ 可控，再由密度上界补回散度。令 $f=e+\\|\\nabla\\rho\\|_6$，用 BKM 把未知量压到对数中。确认无权加速度梯度平方可积后，对 $\\log f$ 用 Gronwall。所得界依赖有限时间窗。",
+      "next": [
+        "HLX12-13"
+      ]
+    },
+    {
+      "id": "HLX12-12",
+      "title": "压强四次矩及其时间导数可积，推出全时间极限",
+      "tags": [
+        "大时间行为",
+        "压强衰减",
+        "密度收敛",
+        "四次矩",
+        "时间导数可积",
+        "large-time behavior",
+        "pressure decay",
+        "asymptotic behavior",
+        "far-field vacuum"
+      ],
+      "locator": "刊页 552、567、581，式 (1.13)–(1.14)、(3.43)、(4.5)",
+      "cue": "无穷时间上的非负量可积只保证存在趋零的子列，文中为何能让整个时间轴上的密度扰动趋零？",
+      "conditions": "定理 1.1 的整体经典解，密度一致有界，$Q=P-P_\\infty$，$P_\\infty=P(\\tilde\\rho)$。式 (3.43) 在 $[1,\\infty)$ 上给出 $\\|Q\\|_4^4$ 和 $\\|\\nabla u\\|_4^4$ 的可积性。",
+      "steps": [
+        "记 $h(t)=\\|Q\\|_4^4$。压强输运式乘 $4Q^3$，空间分部后出现 $\\int Q^4\\operatorname{div}u$ 和 $P_\\infty\\int Q^3\\operatorname{div}u$。",
+        "用 $\\|Q\\|_\\infty$ 一致有界和 Young 得 $|h'|\\le C(\\|Q\\|_4^4+\\|\\nabla u\\|_4^4)$。故 $h'\\in L^1(1,\\infty)$，先知 $h$ 有有限极限，再由 $h\\ge0$ 且可积得极限为零。",
+        "正远场时，$|\\rho-\\tilde\\rho|\\le C|Q|$，这是压强曲线与固定正平衡点之间的割线斜率下界。用基本能量的 $L^2$ 界和密度上界插值。",
+        "真空远场时，$Q=a\\rho^\\gamma$，先得 $\\|\\rho\\|_{4\\gamma}\\to0$，再与 $L^\\gamma$ 界及一致上界插值。"
+      ],
+      "result": "$\\|\\rho-\\tilde\\rho\\|_q\\to0$。正远场可取 $2<q<\\infty$，真空远场可取 $\\gamma<q<\\infty$。",
+      "boundary": "不含低端点或一致范数。刊页 581 式 (4.5) 前一行的远场项印为 $-\\gamma P_\\infty\\int Q^3\\operatorname{div}u$，按式 (3.40) 乘 $4Q^3$ 应带系数 $-4\\gamma$，不影响绝对值估计。",
+      "tip": "无穷区间上 $h=\\|P-P_\\infty\\|_4^4$ 可积还不够。用压强输运式证明 $|h'|$ 也可积，先有极限，再由可积性知极限为零。正远场插值得所有有限 $q>2$ 的密度扰动衰减，真空远场则需有限 $q>\\gamma$，不能直接包括端点。",
+      "next": [
+        "HLX12-13"
+      ]
+    },
+    {
+      "id": "HLX12-13",
+      "title": "追踪一个真空粒子，证明密度梯度在无穷时发散",
+      "tags": [
+        "真空点",
+        "真空粒子",
+        "密度梯度爆破",
+        "大时间行为",
+        "粒子轨道",
+        "正远场",
+        "vacuum states",
+        "particle path",
+        "blow up",
+        "large-time behavior"
+      ],
+      "locator": "刊页 552、556、582，定理 1.2 与式 (2.3)、(4.8)–(4.9)",
+      "cue": "整体经典解的密度在每个 $2<q<\\infty$ 的 $L^q$ 范数中趋近平衡，为什么高阶范数却可能越来越大？",
+      "conditions": "三维整体经典解，正远场 $\\tilde\\rho>0$，初值至少有一点 $\\rho_0(x_0)=0$。每个有限时间窗有唯一粒子轨道，且 $\\|\\rho-\\tilde\\rho\\|_3\\to0$。",
+      "steps": [
+        "沿 $X'=u(X,t)$，$X(0)=x_0$，连续性方程给出 $\\rho(X(t),t)=\\rho_0(x_0)\\exp(-\\int_0^t\\operatorname{div}u(X(s),s)\\,ds)=0$。",
+        "记 $f=\\rho-\\tilde\\rho$。因解连续，$\\|f(t)\\|_\\infty\\ge\\tilde\\rho$。若某个 $r>3$ 的梯度范数不趋于无穷，就存在 $t_j\\to\\infty$ 使 $\\|\\nabla\\rho(t_j)\\|_r$ 一致有界。",
+        "用三维 Gagliardo–Nirenberg 不等式 $\\|f\\|_\\infty\\le C\\|\\nabla f\\|_r^\\alpha\\|f\\|_3^{1-\\alpha}$，其中 $\\alpha=r/(2r-3)<1$。沿该序列右端趋零，与轨道上的固定偏差矛盾。"
+      ],
+      "result": "对每个 $r>3$ 都有 $\\lim_{t\\to\\infty}\\|\\nabla\\rho(t)\\|_r=\\infty$。排除了任意有界子列，因此比单纯的上极限无穷更强。",
+      "boundary": "正远场和持续真空缺一不可。$r=3$ 时衰减因子的指数为零。结论发生在无穷时，与任意有限时段的正则性相容。",
+      "tip": "正远场加一个初始真空点就能沿粒子轨道保留固定的密度偏差。若 $r>3$ 时 $\\|\\nabla\\rho\\|_r$ 有有界时间子列，三维插值配合密度扰动的 $L^3$ 衰减会强迫一致收敛，矛盾。由此得无穷时梯度趋于无穷，不能推成有限时爆破。",
+      "next": [
+        "HLX12-12"
+      ]
+    }
+  ],
+  "titleKey": "b503e42a1998be82e90c3351fe921febc77cb67cb2259135a306d7b3c8131ad5",
+  "anchors": {
+    "定理 1.1": [
+      "HLX12-01",
+      "HLX12-08",
+      "HLX12-12"
+    ],
+    "定理 1.2": [
+      "HLX12-13"
+    ],
+    "引理 2.3": [
+      "HLX12-02"
+    ],
+    "引理 2.4": [
+      "HLX12-09",
+      "HLX12-10"
+    ],
+    "引理 2.5": [
+      "HLX12-11"
+    ],
+    "命题 3.1": [
+      "HLX12-08"
+    ],
+    "引理 3.2": [
+      "HLX12-03",
+      "HLX12-04"
+    ],
+    "引理 3.3": [
+      "HLX12-05"
+    ],
+    "引理 3.4": [
+      "HLX12-06"
+    ],
+    "引理 3.5": [
+      "HLX12-07",
+      "HLX12-08"
+    ],
+    "引理 3.6": [
+      "HLX12-09",
+      "HLX12-10"
+    ],
+    "引理 3.7": [
+      "HLX12-11"
+    ]
+  }
+}

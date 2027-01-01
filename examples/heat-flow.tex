@@ -1,0 +1,81 @@
+% Math Atom regression example. Compile twice using pdflatex.
+\documentclass[11pt]{article}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\title{Heat flow with finite Fourier data}
+\author{Math Atom}
+\date{}
+\begin{document}
+\maketitle
+\section{Main result}
+Take $\Omega=(0,\pi)$ and a positive integer $N$. Let
+$g(x)=\sum_{j=1}^N a_j\sin(jx)$ for real coefficients $a_j$. Consider
+\begin{align}
+ \partial_t u-\partial_{xx}u&=0 &&\text{in }(0,\infty)\times\Omega, \label{eq:heat}\\
+ u(t,0)=u(t,\pi)&=0 &&\text{for }t>0, \label{eq:bc}\\
+ u(0,x)&=g(x) &&\text{on }\Omega.\label{eq:data}
+\end{align}
+\begin{theorem}\label{thm:main}
+For the initial data specified above, the system \eqref{eq:heat}--\eqref{eq:data} has a unique global strong solution satisfying
+\[
+\left\{\begin{aligned}
+  u&\in C([0,T];H^1_0(\Omega))\cap L^2(0,T;H^2(\Omega)),\\
+  \partial_t u&\in L^\infty(0,T;L^2(\Omega)),\\
+  \sqrt{t}\,\partial_x\partial_t u&\in L^2(0,T;L^2(\Omega))
+\end{aligned}\right.
+\]
+for every $T>0$. Moreover $\|u(t)\|_{L^2}\le e^{-t}\|g\|_{L^2}$.
+\end{theorem}
+\begin{remark}
+The proof is postponed to Section 3.
+\end{remark}
+\newpage
+\section{Estimates}
+\begin{lemma}[Mode evolution]\label{lem:modes}
+For every $j\ge 1$, $e^{-j^2t}\sin(jx)$ solves the heat equation with zero boundary values.
+\end{lemma}
+\begin{proof}
+Differentiating in $t$ and twice in $x$ gives the same expression. The sine vanishes at both endpoints.
+\end{proof}
+\begin{lemma}[Energy decay]\label{lem:energy}
+A finite sum of these modes with coefficients $a_j$ obeys the stated decay bound.
+\end{lemma}
+\begin{proof}
+Orthogonality of the sine functions gives
+\begin{equation}
+ \|u(t)\|_{L^2}^2=\frac{\pi}{2}\sum_{j=1}^N a_j^2 e^{-2j^2t}
+ \le e^{-2t}\|g\|_{L^2}^2 .
+\end{equation}
+Taking square roots proves the assertion.
+\end{proof}
+\begin{proposition}[Uniqueness]\label{prop:uniqueness}
+Any two strong solutions with the stated regularity and the same data agree.
+\end{proposition}
+\begin{proof}
+The difference $w$ has zero initial and boundary values. Testing with $w$ yields
+\begin{equation}
+ \tfrac12\frac{d}{dt}\|w(t)\|_{L^2}^2=-\|\partial_x w(t)\|_{L^2}^2\le 0.
+\end{equation}
+Thus its squared norm remains zero.
+\end{proof}
+\begin{lemma}[A supplementary identity]\label{lem:extra}
+For every integer $j\ge 1$ the integral of $\cos(jx)$ over $\Omega$ vanishes.
+\end{lemma}
+\begin{proof}
+Integrate the cosine explicitly.
+\end{proof}
+\newpage
+\section{Proof of Theorem \ref{thm:main}}
+\begin{proof}
+By Lemmas~\ref{lem:modes}--\ref{lem:energy}, the finite sum
+\begin{equation}
+ u(t,x)=\sum_{j=1}^N a_j e^{-j^2t}\sin(jx)
+\end{equation}
+is a solution with the asserted decay. It has the prescribed initial value, and all of its derivatives are continuous up to $t=0$. On any compact time interval these derivatives are bounded, which gives all the claimed regularity. Proposition~\ref{prop:uniqueness} gives uniqueness.
+\end{proof}
+\end{document}

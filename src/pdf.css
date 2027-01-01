@@ -1,0 +1,245 @@
+.pdf-view {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: clip;
+  isolation: isolate;
+}
+.pdf-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  user-select: none;
+  align-items: center;
+  background: var(--soft);
+  padding: 4px 6px;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.pdf-toolbar span {
+  padding: 0 4px;
+  font-weight: 600;
+}
+.pdf-toolbar button {
+  white-space: nowrap;
+  border-radius: 5px;
+  padding: 6px;
+  gap: 5px;
+}
+.pdf-toolbar button:not(:disabled):hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.pdf-toolbar button:disabled {
+  opacity: 0.35;
+}
+.pdf-toolbar .pdf-crop-toggle {
+  color: var(--accent);
+  font-weight: 650;
+  background: var(--accent-soft);
+}
+.pdf-toolbar .pdf-crop-toggle[aria-pressed='true'] {
+  color: var(--on-action);
+  background: var(--action);
+}
+.pdf-crop-hint {
+  flex-basis: 100%;
+  padding: 3px 6px;
+  color: var(--accent);
+  line-height: 1.5;
+}
+.pdf-crop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px var(--accent-line);
+}
+.pdf-crop-box {
+  position: absolute;
+  pointer-events: none;
+  outline: 2px solid var(--accent-line);
+  box-shadow: 0 0 0 100vmax #261e4b36;
+}
+.pdf-scroll {
+  max-width: 100%;
+  overflow: auto;
+  background: white;
+}
+.pdf-scroll + .pdf-scroll {
+  border-top: 2px dashed var(--border);
+}
+.pdf-layer {
+  position: relative;
+}
+.pdf-frame {
+  position: relative;
+  overflow: clip;
+}
+.pdf-layer canvas {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+/* The PDF.js text layer supplies transparent, selectable text while the
+   canvas remains the sole rendering of the original typography. */
+.pdf-text-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: initial;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  cursor: text;
+  --min-font-size: 1;
+}
+.pdf-text-layer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: 0 0;
+  -webkit-user-select: text;
+  user-select: text;
+  font-size: calc(var(--min-font-size) * var(--font-height, 0px));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))
+    scale(calc(1 / var(--min-font-size)));
+}
+.pdf-text-layer ::selection {
+  color: transparent;
+  background: var(--selection);
+}
+.pdf-text-layer br::selection {
+  background: transparent;
+}
+.pdf-msg {
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 13px;
+  color: var(--gray);
+}
+.pdf-hotspot {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  border: 0;
+  background: var(--accent-ring);
+  box-shadow: 0 1px 0 var(--edge-active);
+  border-radius: 2px;
+}
+.pdf-layer:has(.pdf-hotspot.hovered) .pdf-text-layer {
+  cursor: pointer;
+}
+.pdf-hotspot.hovered,
+.pdf-hotspot:focus-visible {
+  background: var(--selection);
+}
+.eq-focus {
+  position: absolute;
+  z-index: 1;
+  background: #ffce4d30;
+  left: 0;
+  width: 100%;
+  border-left: 3px solid #e0901e;
+  height: 2.3em;
+  transform: translateY(-17%);
+  pointer-events: none;
+}
+.transcript summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding: 12px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.transcript[open] summary {
+  margin-bottom: 4px;
+}
+.transcript .prose,
+.reader .transcript p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.equation-basis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0 14px;
+  font-size: 12px;
+  color: var(--gray);
+}
+.equation-basis button {
+  padding: 3px 7px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 5px;
+  font-weight: 600;
+}
+.equation-basis button:hover {
+  background: var(--accent-strong);
+}
+.reader .source {
+  margin-bottom: 12px;
+}
+.reader-body .pdf-attribution {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--gray);
+}
+.reader-body .proof-gap {
+  border-left: 3px solid #cca364;
+  padding-left: 11px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.reader-body .ai-problem {
+  padding: 10px 13px;
+  color: #805a13;
+  background: #fffaee;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+.pdf-modal-link {
+  color: var(--accent);
+  display: inline-flex;
+}
+
+dialog:has(.pdf-separate) {
+  width: min(93vw, 880px);
+}
+.pdf-separate {
+  overflow: auto;
+  max-height: 70vh;
+}
+.pdf-separate .pdf-layer {
+  min-width: min(580px, 140vw);
+}
+.pdf-hotspot {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+@media (max-width: 480px) {
+  .pdf-toolbar {
+    gap: 1px;
+    font-size: 11px;
+  }
+  .pdf-toolbar button {
+    padding: 5px;
+  }
+}

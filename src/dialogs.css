@@ -1,0 +1,295 @@
+dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  width: min(480px, 94vw);
+  max-height: 90dvh;
+  box-shadow: 0 16px 80px #17223530;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #13182255;
+  backdrop-filter: blur(2px);
+}
+.dialog-inner {
+  padding: 24px 26px;
+}
+.dialog-inner header,
+.dialog-inner footer,
+.upload-option,
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.dialog-inner header {
+  margin-bottom: 20px;
+}
+.dialog-inner h2 {
+  font-size: 20px;
+}
+.dialog-inner footer {
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.dialog-inner footer .text-button {
+  font-size: 13px;
+}
+dialog p,
+dialog small,
+.warning-list {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 10px 0 0;
+}
+dialog small {
+  font-size: 12px;
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+dialog label {
+  font-weight: 600;
+  display: block;
+  margin-top: 17px;
+}
+dialog input:not([type='checkbox'], [type='file']),
+dialog select {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 11px;
+  background: var(--surface);
+  outline-color: var(--accent);
+  margin-top: 7px;
+}
+.key-field {
+  position: relative;
+  display: block;
+}
+.key-field input {
+  padding-right: 40px !important;
+}
+.key-field .icon-button {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+}
+.toggle-row input {
+  appearance: none;
+  width: 35px;
+  height: 21px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  background: var(--border);
+  cursor: pointer;
+  margin: 0;
+}
+.toggle-row input::after {
+  content: '';
+  display: block;
+  height: 15px;
+  width: 15px;
+  margin-left: 3px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.toggle-row input:checked {
+  background: var(--accent);
+}
+.toggle-row input:checked::after {
+  margin-left: 17px;
+}
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px dashed var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-faint);
+  padding: 26px 12px;
+  width: 100%;
+  gap: 8px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.dropzone:hover,
+.dropzone.over {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.dropzone strong {
+  color: var(--ink);
+  max-width: 100%;
+}
+.dropzone span {
+  color: var(--gray);
+  font-size: 12px;
+}
+.upload-option {
+  margin-top: 18px;
+}
+.upload-option .check {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+.upload-option input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.upload-option .text-button {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.error {
+  border-radius: 7px;
+  font-size: 13px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #fff1ee;
+  color: #bd4624;
+}
+.ref-info {
+  padding: 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: #fff8ec;
+  color: #835d28;
+  font-size: 13px;
+  line-height: 1.7;
+  display: flex;
+  gap: 9px;
+}
+.ref-info svg {
+  margin-top: 3px;
+}
+.ref-info b {
+  display: block;
+  font-size: 14px;
+}
+.ref-info p {
+  margin: 2px 0 6px;
+}
+.guidance h3 {
+  font-size: 15px;
+  margin-top: 14px;
+}
+.guidance p {
+  margin: 5px 0 12px;
+  font-size: 14px;
+}
+.warning-list {
+  padding-left: 18px;
+  font-size: 14px;
+}
+@media (max-width: 480px) {
+  .dialog-inner {
+    padding: 18px;
+  }
+  .dialog-inner footer {
+    gap: 7px;
+  }
+  .dialog-inner footer .primary,
+  .dialog-inner footer .secondary {
+    padding: 0 10px;
+  }
+}
+dialog:has(.models-form) {
+  width: min(535px, 94vw);
+}
+dialog:has(.models-form) header {
+  margin-bottom: 14px;
+}
+.models-form > label {
+  margin-top: 13px;
+}
+.models-form > p {
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.models-form small {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.models-form .model-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.model-fields label {
+  font-size: 13px;
+  margin-top: 13px;
+}
+.model-fields select {
+  padding: 0 7px;
+  font-size: 13px;
+}
+.model-fields select:disabled {
+  color: var(--muted);
+  background: var(--soft);
+}
+.models-form .key-error {
+  font-weight: 500;
+  color: #ad462b;
+}
+.models-form .billing-note {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--accent-faint);
+  line-height: 1.7;
+  padding: 9px 12px;
+  border-radius: 8px;
+  margin-top: 13px;
+}
+.models-form footer {
+  margin-top: 17px;
+}
+.upload-option .text-button {
+  max-width: 65%;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+@media (max-width: 440px) {
+  .models-form .model-fields {
+    gap: 6px;
+  }
+  .models-form .model-fields select {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  .models-form .billing-note {
+    padding: 7px 9px;
+  }
+  .models-form .model-fields label {
+    font-size: 12px;
+  }
+  .models-form small {
+    font-size: 11px;
+  }
+}
+
+.request-estimate {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--accent-faint);
+  margin-top: 13px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.request-estimate b {
+  font-weight: 650;
+  color: var(--accent);
+}

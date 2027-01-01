@@ -1,0 +1,151 @@
+.analysis-bar {
+  flex: none;
+  border-bottom: 1px solid var(--accent-border);
+  background: var(--accent-faint);
+  padding: 12px 27px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  color: var(--text);
+  font-size: 13px;
+}
+.analysis-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 40%;
+  color: var(--accent);
+}
+.analysis-meta strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+.effort-chip {
+  font-size: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+  border-radius: 5px;
+  padding: 3px 7px;
+}
+.analysis-work {
+  flex: 1;
+  min-width: 0;
+}
+.phase {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.times {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.times time {
+  color: var(--gray);
+}
+.times b {
+  font-weight: 600;
+}
+.track {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--accent-border);
+  overflow: hidden;
+  position: relative;
+  margin-top: 7px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-line), var(--accent));
+  transition: width 0.4s ease;
+}
+.track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 22%;
+  background: linear-gradient(90deg, transparent, #ffffff75, transparent);
+  animation: thinking-flow 2.4s linear infinite;
+}
+.track.indeterminate::after {
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  width: 42%;
+  animation-name: moving-step;
+  animation-duration: 1.8s;
+}
+@keyframes moving-step {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(238%);
+  }
+}
+.cancel-job {
+  border: 1px solid var(--accent-border);
+  border-radius: 7px;
+  color: var(--muted);
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 12px;
+  flex: none;
+  background: var(--surface);
+}
+.cancel-job:hover {
+  background: var(--accent-soft);
+}
+@keyframes thinking-flow {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(470%);
+  }
+}
+@media (max-width: 850px) {
+  .analysis-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 7px 12px;
+    padding: 9px 16px 10px;
+  }
+  .analysis-meta {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .analysis-work {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  .cancel-job {
+    padding: 5px 9px;
+  }
+  .phase {
+    font-size: 12px;
+  }
+  .analysis-meta strong {
+    font-size: 13px;
+  }
+  .times {
+    gap: 8px;
+  }
+  .track {
+    height: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track::after {
+    animation: none;
+  }
+  .track i {
+    transition: none;
+  }
+}

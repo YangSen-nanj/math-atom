@@ -1,0 +1,253 @@
+{
+  "source": "Tao (2009) · 对数超临界 Navier–Stokes 方程",
+  "citation": "Terence Tao. Global regularity for a logarithmically supercritical hyperdissipative Navier-Stokes equation. arXiv v4, 2009-06-27. https://arxiv.org/abs/0906.3070v4",
+  "cards": [
+    {
+      "id": "TAO-01",
+      "title": "把基本耗散用作高阶能量的可积系数",
+      "tags": [
+        "能量估计",
+        "能量不等式",
+        "基本能量",
+        "耗散项",
+        "Gronwall",
+        "energy estimate",
+        "energy dissipation",
+        "hyperdissipative",
+        "Navier-Stokes",
+        "Du",
+        "D^2u"
+      ],
+      "locator": "第 1 页式 (1)，第 4 页式 (5)–(6)",
+      "conditions": "全空间不可压光滑解，积分分部的边界项消失，耗散算子 $D$ 为非负实符号 Fourier 乘子，方程耗散项为 $-D^2u$。",
+      "cue": "在高阶估计右端再次看见低阶耗散乘以高阶能量。",
+      "steps": [
+        "用 $u$ 测试方程。输运项化为 $\\tfrac12\\int u\\cdot\\nabla|u|^2$，它和压力项都由散度为零消失。",
+        "利用自伴性得 $\\tfrac12\\frac{d}{dt}\\|u\\|_2^2=-\\|Du\\|_2^2$。记 $a(t)=\\|Du(t)\\|_2^2$。",
+        "积分得到 $\\int_0^T a(t)\\,dt\\le\\|u_0\\|_2^2/2$。若另有 $E'\\le C(1+a)E$，则 $E(t)\\le E(0)\\exp(Ct+C\\|u_0\\|_2^2/2)$。"
+      ],
+      "result": "在任意有限时间区间，$1+a$ 有先验 $L^1_t$ 控制。含额外对数损失的情形接 Osgood 比较。",
+      "boundary": "此步不控制 $\\sup_t a(t)$ 或 $\\int a^2$。可压情形须改用连续性方程和相应的加权动能。",
+      "tip": "看到高阶能量估计中的低阶耗散，先由基本能量等式取出 $a(t)=\\|Du\\|_2^2$ 的时间积分界。若 $E'\\le C(1+a)E$ 就用 Gronwall。若多出随 $E$ 增长的因子，先分离变量检验积分发散，切勿把耗散的时间积分界当成逐时上界。",
+      "next": [
+        "TAO-02",
+        "TAO-08"
+      ]
+    },
+    {
+      "id": "TAO-02",
+      "title": "用无散条件消去多出的一阶输运导数",
+      "tags": [
+        "高阶能量",
+        "对流项",
+        "输运项",
+        "交换子估计",
+        "Leibniz",
+        "transport term",
+        "divergence free",
+        "commutator",
+        "u\\cdot\\nabla",
+        "u·∇u"
+      ],
+      "locator": "第 4 页式 (7) 前后至第 5 页式 (8) 之前",
+      "conditions": "无散光滑速度场与常系数空间微分，边界输运通量为零。令 $1\\le j\\le k$。",
+      "cue": "对 $(u\\cdot\\nabla)u$ 求 $j$ 阶导数后出现看似需要控制的 $j+1$ 阶项。",
+      "steps": [
+        "先拆出 $u\\cdot\\nabla(\\nabla^j u)$，其余项中至少有一个导数落在前一个 $u$ 上。",
+        "与 $\\nabla^j u$ 配对后，首项积分变成 $\\tfrac12\\int u\\cdot\\nabla|\\nabla^j u|^2=0$。",
+        "余项中两个因子可按阶数排序为 $\\nabla^a u,\\nabla^b u$，满足 $1\\le a\\le b\\le j$ 及 $a+b=j+1$。"
+      ],
+      "result": "非线性只剩含两个正阶导数的乘积与 $\\nabla^j u$ 的配对，可接耗散吸收。",
+      "boundary": "压缩流会留下含 $\\operatorname{div}u$ 的积分。分数阶微分需要相应的交换子估计。",
+      "tip": "高阶对流项先分解为输运最高阶导数与交换子。用无散条件和零边界通量消去前者，再给乘积中的两个导数排序。它们都至少一阶，总阶数为 $j+1$，所以低阶因子至多 $(j+1)/2$ 阶，后面可优先把它放入强范数。",
+      "next": [
+        "TAO-03",
+        "TAO-06"
+      ]
+    },
+    {
+      "id": "TAO-03",
+      "title": "配对中移入逆乘子，用耗散吸收最高阶项",
+      "tags": [
+        "耗散吸收",
+        "傅里叶乘子",
+        "负阶范数",
+        "对偶估计",
+        "Young inequality",
+        "Fourier multiplier",
+        "hyperdissipation",
+        "(1+D)",
+        "inverse multiplier"
+      ],
+      "locator": "第 5 页，式 (8) 及其上方两行估计",
+      "conditions": "$D$ 为非负自伴 Fourier 乘子，$E=\\sum_{j=0}^k\\|\\nabla^j u\\|_2^2$，能量等式左端含 $\\|D\\nabla^j u\\|_2^2$。",
+      "cue": "非线性乘积 $F$ 的 $L^2$ 范数难以直接估计，而耗散尚有余量。",
+      "steps": [
+        "写成 $\\langle\\nabla^j u,F\\rangle=\\langle(1+D)\\nabla^j u,(1+D)^{-1}F\\rangle$。加上单位算子可避开零频奇点。",
+        "用 Cauchy–Schwarz 和 Young 将绝对值控制为 $\\varepsilon\\|(1+D)\\nabla^j u\\|_2^2+C_\\varepsilon\\|(1+D)^{-1}F\\|_2^2$。",
+        "第一项至多 $2\\varepsilon(\\|D\\nabla^j u\\|_2^2+E)$。按有限个乘积项的总系数选小 $\\varepsilon$，把含 $D$ 的部分吸收。"
+      ],
+      "result": "得到 $E'\\le CE+C\\sum_F\\|(1+D)^{-1}F\\|_2^2$，可分频估计余项。",
+      "boundary": "算子不自伴时需配对伴随算子。变系数或有边界时应另查微分与耗散是否交换。",
+      "tip": "先看能量左端能吸收几阶导数。在配对中给最高阶因子加 $1+D$，同时给乘积加 $(1+D)^{-1}$。经 Young 不等式把小系数项吸收，只留下能量和乘积的负阶范数平方。加单位算子避免零频除零，吸收时要合计全部项的系数。",
+      "next": [
+        "TAO-04",
+        "TAO-06"
+      ]
+    },
+    {
+      "id": "TAO-04",
+      "title": "由负阶 Sobolev 嵌入反推乘积插值指数",
+      "tags": [
+        "负阶 Sobolev",
+        "Gagliardo-Nirenberg",
+        "Gagliardo–Nirenberg",
+        "插值不等式",
+        "低频乘积",
+        "Sobolev embedding",
+        "Hölder",
+        "4d/(3d+2)",
+        "4d/(d+2)"
+      ],
+      "locator": "第 5 页式 (8) 后的低频估计，另见第 2 页式 (2)",
+      "conditions": "$d\\ge3$，$s=(d+2)/4$，高频符号满足 $m(\\xi)\\ge|\\xi|^s/g(|\\xi|)$，$g$ 正且非减。$F=\\nabla^a u\\,\\nabla^b u$，$a,b\\ge1$，$\\ell=a+b-1\\le k$。",
+      "cue": "要估计 $\\|(1+D)^{-1}P_{\\le N}F\\|_2$，且两个因子均含导数。",
+      "steps": [
+        "低频符号界和 Plancherel 给出上界 $Cg(N)\\|\\langle\\nabla\\rangle^{-s}F\\|_2$。Sobolev 对偶取 $1/r=1/2+s/d$。",
+        "设 $p=4d/(d+2)$，则 $1/r=1/2+1/p$。在 $\\|\\nabla u\\|_p$ 与 $\\|\\nabla^\\ell u\\|_2$ 之间对两个因子分别插值。",
+        "当 $\\ell>1$ 时高阶端权重为 $(a-1)/(\\ell-1)$ 和 $(b-1)/(\\ell-1)$，和为一。若 $\\ell=1$，直接用 Hölder。"
+      ],
+      "result": "上界为 $Cg(N)\\|\\nabla u\\|_p\\|u\\|_{H^k}$。低频限制作用于乘积的输出。",
+      "boundary": "要求 $s<d/2$ 才有这里的强型对偶指数。乘积低频允许两个高频输入相互抵消。",
+      "tip": "乘积带负阶算子时先用 Sobolev 对偶算出 $1/r=1/2+s/d$。再把两因子分别在一阶 $L^{d/s}$ 和总阶减一的 $L^2$ 之间插值，高阶权重相加为一，乘起来恰剩各端点一次。若两个因子都仅一阶，直接用 Hölder。",
+      "next": [
+        "TAO-05"
+      ]
+    },
+    {
+      "id": "TAO-05",
+      "title": "再分解梯度，把低频损失换成基本耗散",
+      "tags": [
+        "频率分解",
+        "低频估计",
+        "梯度估计",
+        "高频尾项",
+        "frequency splitting",
+        "Sobolev embedding",
+        "Plancherel",
+        "g(N)",
+        "P_{\\le N}",
+        "4d/(d+2)"
+      ],
+      "locator": "第 6 页开头至式 (8) 的低频贡献，结合式 (2)、(5)",
+      "conditions": "沿用式 (2) 的符号下界，$s=(d+2)/4$，$p=4d/(d+2)$，$k\\ge s+1$，$E=\\|u\\|_{H^k}^2$，$a=\\|Du\\|_2^2$，基本动能有界。",
+      "cue": "对乘积的低频输出估计仍含整个 $\\|\\nabla u\\|_p$。",
+      "steps": [
+        "先解出 $1+d(1/2-1/p)=s$，所以 Sobolev 嵌入只要求 $u$ 的 $s$ 阶正则性。",
+        "将梯度在 $N$ 处分频。低频用符号界得 $\\|\\nabla P_{\\le N}u\\|_p\\lesssim g(N)(1+a)^{1/2}$。",
+        "高频用额外一阶换取 $\\|\\nabla P_{>N}u\\|_p\\lesssim N^{-1}E^{1/2}$。两项相加后平方。"
+      ],
+      "result": "乘积低频的贡献至多 $Cg(N)^2E[g(N)^2(1+a)+N^{-2}E]$。",
+      "boundary": "若只知 $k=s$，尾项没有该衰减。符号下界只在大频率成立时，固定低频还要用动能控制。",
+      "tip": "乘积低频估计中的梯度仍要单独分频。先核对 Sobolev 所需总阶数，低频用符号下界和基本耗散，高频用额外一阶正则性换 $N^{-1}$。最后对和取平方，分别记录两个 $g(N)$ 的来源，以免漏掉最终的四次方。",
+      "next": [
+        "TAO-07"
+      ]
+    },
+    {
+      "id": "TAO-06",
+      "title": "高频逆乘子衰减与低阶因子的无穷范数",
+      "tags": [
+        "高频估计",
+        "高频乘子",
+        "超耗散",
+        "高低频",
+        "high frequency",
+        "hyperdissipation",
+        "Fourier symbol",
+        "g(N)",
+        "N^{-s}",
+        "L^\\infty"
+      ],
+      "locator": "第 6 页中段，式 (8) 的高频贡献。这里取第 2 页式 (4) 的具体模型",
+      "conditions": "$s=(d+2)/4$，$g(r)=\\log^{1/4}(2+r^2)$，$m(\\xi)=|\\xi|^s/g(|\\xi|)$。$1\\le a\\le b$，$a+b\\le k+1$，$k>d+1$，$E=\\|u\\|_{H^k}^2$。",
+      "cue": "需要估计乘积高频输出经 $(1+D)^{-1}$ 后的 $L^2$ 范数。",
+      "steps": [
+        "此模型中 $r^s/g(r)$ 在大频率递增，故在 $|\\xi|\\ge N$ 有 $(1+m(\\xi))^{-1}\\lesssim g(N)N^{-s}$。",
+        "由 $a\\le(k+1)/2$ 得 $k-a>d/2$，所以 $\\|\\nabla^a u\\|_\\infty\\lesssim E^{1/2}$。",
+        "另一因子用 $\\|\\nabla^b u\\|_2\\lesssim E^{1/2}$。经 Hölder、Plancherel 再平方。"
+      ],
+      "result": "高频项至多 $Cg(N)^2N^{-2s}E^2$。",
+      "boundary": "推广到其他符号时要核实整个高频区间上的逆乘子上界。仅知 $g$ 非减，不能直接把 $g(|\\xi|)$ 换成较小的 $g(N)$。",
+      "tip": "高频输出先在整条频率尾部估计逆乘子上确界，再按导数阶数排序。较低阶因子若还余严格超过 $d/2$ 阶，可放入 $L^\\infty$，另一项用 $L^2$。对一般损失函数需单独验证高频上确界，避免把单调方向用反。",
+      "next": [
+        "TAO-07"
+      ]
+    },
+    {
+      "id": "TAO-07",
+      "title": "在微分不等式形成后选取能量相关的频率",
+      "tags": [
+        "优化频率",
+        "截断频率",
+        "频率分解",
+        "对数超临界",
+        "frequency cutoff",
+        "optimize in N",
+        "g(N)",
+        "E/N",
+        "logarithmically supercritical"
+      ],
+      "locator": "第 6 页合并高低频贡献后，选取 $N=1+E_k$ 的两行",
+      "conditions": "非负高阶能量 $E$ 满足 $E'\\le Cg(N)^2E[g(N)^2(1+a)+E/N]$，所有 $N\\ge1$ 共用常数，$a\\ge0$，$g$ 正且非减。",
+      "cue": "同一估计既有缓慢增长的截断损失，又有随截断频率衰减的超线性能量项。",
+      "steps": [
+        "先检查左端是完整能量的导数，参数 $N$ 只出现在右端静态估计。",
+        "在每个时刻取 $N=1+E(t)$，于是 $E/N\\le1$。用 $g(N)\\ge g(1)>0$ 合并各项。",
+        "得到只含能量本身及已知耗散系数的标量微分不等式。"
+      ],
+      "result": "$E'\\le Cg(1+E)^4E(1+a)$，可直接检验 Osgood 条件。",
+      "boundary": "若左端本身是随 $N(t)$ 变化的截断能量，则微分会产生另一项。若常数依赖 $N$，也要重新计算增长率。",
+      "tip": "出现 $E^2/N$ 和缓慢增长的截断损失时，确认微分不等式对每个固定 $N$ 一致成立。等完整能量求导完毕后逐时取 $N=1+E$，把二次项降为线性项。若能量本身带动态截断，就必须处理投影对时间的导数。",
+      "next": [
+        "TAO-08"
+      ]
+    },
+    {
+      "id": "TAO-08",
+      "title": "Gronwall 带对数损失时改用 Osgood 积分",
+      "tags": [
+        "Osgood",
+        "Gronwall",
+        "Gronwall inequality",
+        "对数型",
+        "对数损失",
+        "分离变量",
+        "延拓准则",
+        "有限时间爆破",
+        "blow-up",
+        "logarithmically supercritical",
+        "g(1+E)"
+      ],
+      "locator": "第 2 页定理 1.1 式 (3)–(4)，第 6 页分离变量与 ODE 比较",
+      "conditions": "$E$ 非负且局部绝对连续，$E'\\le C(1+a)Eg(1+E)^4$，$a\\ge0$ 在有限区间可积，$g$ 连续、正、非减。",
+      "cue": "普通 Gronwall 的系数仍依赖待估能量，增长仅多出一个缓慢变化的因子。",
+      "steps": [
+        "设 $F(z)=\\int_1^z\\frac{dr}{r g(r)^4}$，使用 $1+E$ 保证能量为零时也可计算。",
+        "链式法则给出 $\\frac{d}{dt}F(1+E)\\le C(1+a)$，积分得 $F(1+E(t))\\le F(1+E(0))+C(t+\\int_0^t a)$。",
+        "检查 $F(\\infty)=\\infty$，再取反函数。若 $g(r)=\\log^\\beta(2+r^2)$，$0\\le\\beta\\le1/4$ 时满足条件。"
+      ],
+      "result": "有限时间内高阶能量有界。配合该方程的局部延拓判据，可排除有限时间失去光滑性。",
+      "boundary": "积分收敛只说明此比较不足以排除爆破。还必须确认所控能量达到局部延拓要求。",
+      "tip": "若能量满足 $E'\\le b(t)E h(1+E)$，$b$ 非负可积且 $h$ 连续为正，先积分 $1/(rh(r))$。该积分在无穷远发散时，可对 $1+E$ 用链式法则再取反函数，得有限时间界。即使积分收敛也不能反推解爆破。",
+      "next": []
+    }
+  ],
+  "titleKey": "30b86e60f5facc372822e53713b0acaeb186bcc084b4e6f851664148d35081bd",
+  "anchors": {
+    "定理 1.1": [
+      "TAO-08",
+      "TAO-01"
+    ]
+  }
+}

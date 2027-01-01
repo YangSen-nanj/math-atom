@@ -1,0 +1,38 @@
+% !TeX program = xelatex
+\documentclass[UTF8]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\title{最小二乘意义下的最佳常数}
+\author{Math Atom}
+\date{}
+\begin{document}
+\maketitle
+\begin{lemma}[中心化后的和]\label{lem:center}
+设 $x_1,\ldots,x_n\in\mathbb R$，$n\ge1$，记 $\bar x=\frac1n\sum_{i=1}^n x_i$。
+则 $\sum_{i=1}^n(x_i-\bar x)=0$。
+\end{lemma}
+\begin{proof}
+直接计算得
+\begin{equation}
+\sum_{i=1}^n(x_i-\bar x)=\sum_{i=1}^n x_i-n\bar x=0.
+\end{equation}
+\end{proof}
+\begin{theorem}[样本均值的最优性]\label{thm:main}
+设 $x_1,\ldots,x_n\in\mathbb R$，$n\ge1$，则 $F(t)=\sum_{i=1}^n(x_i-t)^2$ 在 $t=\bar x$ 处取得唯一最小值。
+\end{theorem}
+\begin{proof}
+引理~\ref{lem:center} 说明 $u_i=x_i-\bar x$ 的和为零。由文献~\cite[定理 1]{shift} 的结论，令 $c=\bar x-t$，有
+\begin{equation}
+\begin{aligned}
+F(t)&=\sum_{i=1}^n(u_i+c)^2\\
+&=\sum_{i=1}^n u_i^2+nc^2\\
+&=F(\bar x)+n(\bar x-t)^2.
+\end{aligned}
+\end{equation}
+由于 $n>0$，最后一项非负，且只在 $t=\bar x$ 时为零。
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem[MA-S]{shift} Math Atom. \emph{零和向量的平移恒等式}. 教学笔记.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,162 @@
+.tex-notice,
+.tex-settings .tex-missing {
+  width: 100%;
+  background: #fff9ed;
+  color: #805119;
+  border: 1px solid #f3dcb5;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tex-notice {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.tex-notice b,
+.tex-settings .tex-error {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.tex-settings .tex-missing {
+  margin-top: 12px;
+}
+.tex-missing div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.tex-missing code {
+  background: #ffedd4;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.tex-settings summary {
+  cursor: pointer;
+  color: var(--gray);
+  font-size: 13px;
+}
+.tex-settings details > div {
+  margin-top: 8px;
+  max-height: 110px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  background: var(--soft);
+  border-radius: 8px;
+}
+.tex-settings details > div > div {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 10px;
+  margin: 5px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.tex-settings .tex-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 9px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tex-settings label {
+  margin: 0;
+}
+.tex-settings textarea {
+  width: 100%;
+  display: block;
+  min-height: 100px;
+  max-height: 230px;
+  resize: vertical;
+  border: 1px solid var(--field-border);
+  color: var(--ink);
+  background: var(--surface);
+  outline-color: var(--accent);
+  padding: 10px 12px;
+  line-height: 1.65;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.tex-settings .text-button {
+  font-size: 13px;
+}
+.tex-settings .tex-error {
+  color: #b03731;
+  gap: 7px;
+}
+.tex-settings footer {
+  flex-wrap: wrap;
+}
+.tex-suggestion {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 11px 13px;
+  color: var(--text);
+  background: var(--accent-faint);
+  border-radius: 9px;
+  margin-block: 12px;
+}
+.tex-suggestion > div + div {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-block: 7px;
+}
+.tex-suggestion span {
+  overflow-wrap: anywhere;
+}
+.tex-suggestion button {
+  font-weight: 650;
+}
+@media (max-width: 430px) {
+  .dialog-inner:has(.tex-settings) {
+    padding: 18px 16px;
+  }
+  .tex-settings .primary,
+  .tex-settings .secondary {
+    padding-inline: 10px;
+  }
+}
+
+.math-frame {
+  flex: 1;
+  min-width: 0;
+}
+.formula-pan {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1px;
+  user-select: none;
+}
+.formula-pan span {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.formula-pan button {
+  height: 24px;
+  width: 32px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.formula-pan button:disabled {
+  background: var(--soft);
+  color: var(--gray);
+}
+.formula-pan button:not(:disabled):hover {
+  background: var(--accent-strong);
+}
+.math-frame:has(.formula-pan) .math-lines {
+  scrollbar-width: none;
+}
+.math-frame:has(.formula-pan) .math-lines::-webkit-scrollbar {
+  display: none;
+}

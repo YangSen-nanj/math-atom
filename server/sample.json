@@ -1,0 +1,304 @@
+{
+  "id": "gradient-descent",
+  "title": "梯度下降法的线性收敛性",
+  "authors": "Math Atom",
+  "mainId": "thm31",
+  "nodes": [
+    {
+      "id": "thm31",
+      "kind": "theorem",
+      "label": "定理 3.1",
+      "title": "梯度下降的线性收敛",
+      "summary": "$\\Delta_k \\le (1-\\mu/L)^k\\,\\Delta_0$",
+      "assumptions": [
+        "$f$ 是 $L$-光滑的",
+        "$f$ 是 $\\mu$-强凸的，$0<\\mu\\le L$",
+        "步长固定为 $1/L$，初始点 $x_0$ 任意"
+      ],
+      "dependencies": [
+        "lem23",
+        "lem24"
+      ],
+      "external": [],
+      "statement": "设 $f:\\mathbb{R}^d\\to\\mathbb{R}$ 是 $L$-光滑且 $\\mu$-强凸的，$0<\\mu\\le L$。从任意初始点 $x_0$ 出发，按下式迭代 $$x_{k+1}=x_k-\\frac{1}{L}\\nabla f(x_k).$$记 $f_\\star=\\min_x f(x)$，$\\Delta_k=f(x_k)-f_\\star$。则对每个整数 $k\\ge 1$，$$\\Delta_k\\le \\left(1-\\frac{\\mu}{L}\\right)^k\\Delta_0.$$",
+      "meaning": "每走一步，函数值与最优值的差距至少缩小当前差距的 $\\mu/L$。例如 $\\mu/L=0.1$ 时，经过 $10$ 步，剩余差距至多为初始差距的 $0.9^{10}\\approx 35\\%$。",
+      "role": "这是全文的主结论。引理 2.3 估计一步能下降多少，引理 2.4 把梯度大小与剩余差距联系起来。两式合并，就能算出每一步的收缩比例。",
+      "proof": [
+        {
+          "type": "text",
+          "text": "对任意 $k\\ge 0$，引理 2.3 给出一步下降量的下界。由引理 2.4，最小值 $f_\\star$ 存在，且梯度平方可以用当前差距来估计。因此，"
+        },
+        {
+          "type": "equation",
+          "number": "8",
+          "lines": [
+            {
+              "tex": "\\Delta_{k+1}=f(x_{k+1})-f_\\star",
+              "trivial": true
+            },
+            {
+              "tex": "\\le \\Delta_k-\\frac{1}{2L}\\|\\nabla f(x_k)\\|^2",
+              "refs": [
+                "4"
+              ]
+            },
+            {
+              "tex": "\\le \\Delta_k-\\frac{\\mu}{L}\\Delta_k",
+              "refs": [
+                "7"
+              ]
+            },
+            {
+              "tex": "=\\left(1-\\frac{\\mu}{L}\\right)\\Delta_k.",
+              "trivial": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "令 $q=1-\\mu/L$。因为 $0\\le q<1$，对 $k\\ge 1$ 反复应用式 (8) 可得"
+        },
+        {
+          "type": "equation",
+          "number": "9",
+          "lines": [
+            {
+              "tex": "\\Delta_k\\le q\\Delta_{k-1}\\le\\cdots\\le q^k\\Delta_0.",
+              "refs": [
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "将 $q$ 代回即得结论。"
+        }
+      ]
+    },
+    {
+      "id": "lem23",
+      "kind": "lemma",
+      "label": "引理 2.3",
+      "title": "单步下降估计",
+      "summary": "$f(x)-f(x^+)\\ge\\frac{\\|g\\|^2}{2L}$",
+      "assumptions": [
+        "$f$ 是 $L$-光滑的，$L>0$",
+        "步长为 $1/L$"
+      ],
+      "dependencies": [
+        "lem21"
+      ],
+      "external": [],
+      "statement": "设 $f:\\mathbb{R}^d\\to\\mathbb{R}$ 是 $L$-光滑的，$L>0$。任取 $x\\in\\mathbb{R}^d$，记 $g=\\nabla f(x)$，$x^+=x-g/L$。则 $$f(x^+)\\le f(x)-\\frac{1}{2L}\\|g\\|^2.$$",
+      "meaning": "只要梯度非零，以步长 $1/L$ 沿负梯度方向走一步，函数值就会严格下降。梯度越大，能保证的下降量就越大。",
+      "role": "主定理用它给出一次更新后的误差上界。上界里还含有梯度，接下来由引理 2.4 把梯度换成当前的误差。",
+      "proof": [
+        {
+          "type": "text",
+          "text": "在引理 2.1 的式 (1) 中取 $h=x^+-x=-g/L$，则"
+        },
+        {
+          "type": "equation",
+          "number": "4",
+          "lines": [
+            {
+              "tex": "f(x^+)-f(x)\\le \\langle g,-g/L\\rangle+\\frac{L}{2}\\|-g/L\\|^2",
+              "refs": [
+                "1"
+              ]
+            },
+            {
+              "tex": "=-\\frac{\\|g\\|^2}{L}+\\frac{\\|g\\|^2}{2L}"
+            },
+            {
+              "tex": "=-\\frac{\\|g\\|^2}{2L}.",
+              "trivial": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lem24",
+      "kind": "lemma",
+      "label": "引理 2.4",
+      "title": "梯度支配不等式",
+      "summary": "$\\|g\\|^2\\ge 2\\mu(f(x)-f_\\star)$",
+      "assumptions": [
+        "$f$ 可微且 $\\mu$-强凸，$\\mu>0$"
+      ],
+      "dependencies": [
+        "prop22"
+      ],
+      "external": [
+        "rw98"
+      ],
+      "statement": "设 $f:\\mathbb{R}^d\\to\\mathbb{R}$ 可微且 $\\mu$-强凸，$\\mu>0$。则 $f$ 取得最小值 $f_\\star$，且对任意 $x\\in\\mathbb{R}^d$，记 $g=\\nabla f(x)$，有 $$\\|g\\|^2\\ge 2\\mu\\bigl(f(x)-f_\\star\\bigr).$$",
+      "meaning": "强凸性排除了函数值离最优值还很远、梯度却任意小的情形。即使不知道最优点在哪，也能用当前梯度估计剩余差距。",
+      "role": "在主定理中，用这个下界替换单步下降量里的梯度平方，就能保证每次至少消除当前误差的 $\\mu/L$。",
+      "proof": [
+        {
+          "type": "text",
+          "text": "先证最小值存在。在命题 2.2 的式 (3) 中取 $x=0$、$h=y$，得到"
+        },
+        {
+          "type": "equation",
+          "number": "5",
+          "lines": [
+            {
+              "tex": "f(y)\\ge f(0)+\\langle\\nabla f(0),y\\rangle+\\frac{\\mu}{2}\\|y\\|^2",
+              "refs": [
+                "3"
+              ]
+            },
+            {
+              "tex": "\\ge f(0)-\\|\\nabla f(0)\\|\\,\\|y\\|+\\frac{\\mu}{2}\\|y\\|^2."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "当 $\\|y\\|\\to\\infty$ 时，正二次项占优，故 $f(y)\\to\\infty$，所有次水平集均有界。又因 $f$ 处处有限且连续，由文献 [RW98] 的定理 1.9，存在全局极小点 $x_\\star$。记 $f_\\star=f(x_\\star)$。"
+        },
+        {
+          "type": "text",
+          "text": "固定 $x$，取 $h=x_\\star-x$，再次应用式 (3) 并配方，得到"
+        },
+        {
+          "type": "equation",
+          "number": "6",
+          "lines": [
+            {
+              "tex": "f_\\star-f(x)\\ge\\langle g,h\\rangle+\\frac{\\mu}{2}\\|h\\|^2",
+              "refs": [
+                "3"
+              ]
+            },
+            {
+              "tex": "=\\frac{\\mu}{2}\\left\\|h+\\frac{g}{\\mu}\\right\\|^2-\\frac{\\|g\\|^2}{2\\mu}"
+            },
+            {
+              "tex": "\\ge -\\frac{\\|g\\|^2}{2\\mu}."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "整理得"
+        },
+        {
+          "type": "equation",
+          "number": "7",
+          "lines": [
+            {
+              "tex": "\\|g\\|^2\\ge2\\mu\\bigl(f(x)-f_\\star\\bigr).",
+              "refs": [
+                "6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lem21",
+      "kind": "lemma",
+      "label": "引理 2.1",
+      "title": "光滑函数的二次上界",
+      "summary": "$R_x(h)\\le \\frac{L}{2}\\|h\\|^2$",
+      "assumptions": [
+        "$f$ 可微，梯度是 $L$-Lipschitz 连续的，$L>0$"
+      ],
+      "dependencies": [],
+      "external": [],
+      "statement": "若可微函数 $f:\\mathbb{R}^d\\to\\mathbb{R}$ 的梯度满足 $\\|\\nabla f(y)-\\nabla f(x)\\|\\le L\\|y-x\\|$，其中 $L>0$，则对任意 $x,h\\in\\mathbb{R}^d$，一阶余项 $R_x(h)=f(x+h)-f(x)-\\langle\\nabla f(x),h\\rangle$ 满足 $$R_x(h)\\le \\frac{L}{2}\\|h\\|^2.$$",
+      "meaning": "沿位移 $h$ 走一步时，切平面预测了函数值的一阶变化。即使实际函数值高于预测值，多出的部分也至多是 $\\frac{L}{2}\\|h\\|^2$。",
+      "role": "引理 2.3 把梯度下降的位移代入这个上界，算出一步至少能降低多少函数值。",
+      "proof": [
+        {
+          "type": "text",
+          "text": "沿线段 $x+th$ 考察函数 $\\phi(t)=f(x+th)$。由链式法则，$\\phi^{\\prime}(t)=\\langle\\nabla f(x+th),h\\rangle$。沿线段积分，得到"
+        },
+        {
+          "type": "equation",
+          "number": "1",
+          "lines": [
+            {
+              "tex": "R_x(h)=\\int_0^1\\langle\\nabla f(x+th)-\\nabla f(x),h\\rangle\\,dt"
+            },
+            {
+              "tex": "\\le \\int_0^1\\|\\nabla f(x+th)-\\nabla f(x)\\|\\,\\|h\\|\\,dt"
+            },
+            {
+              "tex": "\\le \\int_0^1 Lt\\|h\\|^2\\,dt"
+            },
+            {
+              "tex": "=\\frac{L}{2}\\|h\\|^2.",
+              "trivial": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prop22",
+      "kind": "proposition",
+      "label": "命题 2.2",
+      "title": "强凸函数的一阶下界",
+      "summary": "$R_x(h)\\ge \\frac{\\mu}{2}\\|h\\|^2$",
+      "assumptions": [
+        "$f$ 可微，$f(z)-\\frac{\\mu}{2}\\|z\\|^2$ 是凸函数，$\\mu>0$"
+      ],
+      "dependencies": [],
+      "external": [],
+      "statement": "若 $f:\\mathbb{R}^d\\to\\mathbb{R}$ 可微且 $\\mu$-强凸，即 $u(z)=f(z)-\\frac{\\mu}{2}\\|z\\|^2$ 是凸函数，$\\mu>0$，则对任意 $x,h\\in\\mathbb{R}^d$，一阶余项 $R_x(h)=f(x+h)-f(x)-\\langle\\nabla f(x),h\\rangle$ 满足 $$R_x(h)\\ge\\frac{\\mu}{2}\\|h\\|^2.$$",
+      "meaning": "在任意点画出切平面，再叠加一个曲率为 $\\mu$ 的抛物面。强凸性保证函数图像始终在这个抛物面上方或与之相切。",
+      "role": "引理 2.4 用这个下界说明最小值存在，再把下界中的二次项配方，得到梯度对最优值差距的控制。",
+      "proof": [
+        {
+          "type": "text",
+          "text": "对 $0<t\\le1$，将 $x+th$ 写成 $(1-t)x+t(x+h)$。由 $u$ 的凸性，"
+        },
+        {
+          "type": "equation",
+          "number": "2",
+          "lines": [
+            {
+              "tex": "\\frac{u(x+th)-u(x)}{t}\\le u(x+h)-u(x)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "令 $t\\downarrow0$，式 (2) 的左侧趋于 $\\langle\\nabla u(x),h\\rangle$。代入 $\\nabla u(x)=\\nabla f(x)-\\mu x$，可得"
+        },
+        {
+          "type": "equation",
+          "number": "3",
+          "lines": [
+            {
+              "tex": "R_x(h)\\ge \\frac{\\mu}{2}\\bigl(\\|x+h\\|^2-\\|x\\|^2-2\\langle x,h\\rangle\\bigr)",
+              "refs": [
+                "2"
+              ]
+            },
+            {
+              "tex": "=\\frac{\\mu}{2}\\|h\\|^2.",
+              "trivial": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "rw98",
+      "label": "[RW98]",
+      "title": "Variational Analysis",
+      "authors": "R. Tyrrell Rockafellar, Roger J-B Wets",
+      "year": "1998"
+    }
+  ]
+}

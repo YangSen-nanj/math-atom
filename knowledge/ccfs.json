@@ -1,0 +1,238 @@
+{
+  "source": "Cheskidov、Constantin、Friedlander、Shvydkoy (2007) · Euler 能量守恒",
+  "citation": "A. Cheskidov, P. Constantin, S. Friedlander, R. Shvydkoy. Energy conservation and Onsager’s conjecture for the Euler equations. arXiv v1, 2007-04-05. https://arxiv.org/abs/0704.0759v1",
+  "cards": [
+    {
+      "id": "CCFS-01",
+      "title": "用两次低频截断测试弱方程",
+      "tags": [
+        "能量等式",
+        "弱解",
+        "能量通量",
+        "弱形式",
+        "Euler equations",
+        "weak formulation",
+        "energy flux",
+        "Littlewood-Paley",
+        "S_Q",
+        "S_Q^2"
+      ],
+      "locator": "第 5 页式 (6)–(7)，第 6 页定义 3.1 及式 (9)–(11)",
+      "conditions": "$u\\in C_w([0,T];L^2(\\mathbb R^3))$ 是无散 Euler 弱解。$S_Q$ 为实偶光滑符号的低频截断，自伴且与空间微分交换。",
+      "cue": "解的空间正则性不足以直接用解自身测试弱方程，但需要比较两个时刻的动能。",
+      "steps": [
+        "先固定尺度。将弱方程以 $S_Q$ 作用后与 $S_Q u$ 配对，等价地使用测试函数 $S_Q^2u$。需要时做时间平滑及合法无散逼近。",
+        "自伴性将一个 $S_Q$ 移到非线性项，梯度压力因无散消失。定义 $\\Pi_Q=\\int S_Q(u\\otimes u):\\nabla S_Q u\\,dx$。",
+        "令 $E_Q=\\|S_Q u\\|_2^2/2$。先在固定尺度得到 $E_Q(t)-E_Q(0)=\\int_0^t\\Pi_Q(s)\\,ds$。"
+      ],
+      "result": "能量守恒化为证明时间积分中的通量在 $Q\\to\\infty$ 时消失。",
+      "boundary": "光滑截断一般不满足 $S_Q^2=S_Q$。本文通量采用低频能量增长为正的约定，其他文献可能反号。",
+      "tip": "Euler 弱解不能直接测试自身时，先固定低频截断 $S_Q$，用 $S_Q^2u$ 的合法逼近测试。自伴性把两次截断拆到配对两侧，得到截断动能差等于通量的时间积分。先保留尺度，再估计通量并取极限，留意通量符号约定。",
+      "next": [
+        "CCFS-02",
+        "CCFS-07"
+      ]
+    },
+    {
+      "id": "CCFS-02",
+      "title": "把滤波乘积的交换子写成速度增量的二次式",
+      "tags": [
+        "交换子",
+        "磨光",
+        "速度增量",
+        "雷诺应力",
+        "commutator",
+        "mollification",
+        "velocity increments",
+        "Reynolds stress",
+        "u\\otimes u",
+        "S_Q"
+      ],
+      "locator": "第 7–8 页，命题 3.2 证明式 (18)–(21)",
+      "conditions": "$S_Q u=h_Q*u$，卷积核积分为一，$u\\in L^3$。在通量中另用无散条件与无边界通量。",
+      "cue": "滤波后的张量 $S_Q(u\\otimes u)$ 与滤波速度的张量积不相等，且需要估计差的量级。",
+      "steps": [
+        "设 $v=S_Q u$，$\\delta_yu=u(\\cdot-y)-u$。展开 $R_Q=\\int h_Q(y)\\,\\delta_yu\\otimes\\delta_yu\\,dy$。",
+        "用 $\\int h_Q=1$ 合并交叉项，得到 $S_Q(u\\otimes u)-v\\otimes v=R_Q-(u-v)\\otimes(u-v)$。",
+        "在通量中 $\\int (v\\otimes v):\\nabla v=0$，对剩余第一项用 $\\|R_Q\\|_{3/2}\\le\\int |h_Q(y)|\\|\\delta_yu\\|_3^2\\,dy$。"
+      ],
+      "result": "误差由两个增量或两个高频因子的乘积控制，配合滤波速度梯度估计。",
+      "boundary": "若核的总质量不为一，恒等式需改写。Fourier 截断核可能变号，估计时要取绝对值。",
+      "tip": "遇到滤波与二次乘积不交换，先展开速度增量的张量平方再对质量为一的核求平均，减去平均增量的张量平方。这样保留两份小量。滤波速度自身的输运项借助无散条件消去，卷积核若会变号，在范数估计中需先对卷积核取绝对值。",
+      "next": [
+        "CCFS-03",
+        "CCFS-04"
+      ]
+    },
+    {
+      "id": "CCFS-03",
+      "title": "平移差按尺度分解，分别处理低频与高频",
+      "tags": [
+        "平移差",
+        "速度增量",
+        "频率分解",
+        "Bernstein",
+        "Littlewood-Paley",
+        "Besov",
+        "finite differences",
+        "velocity increments",
+        "\\Delta_q",
+        "\\delta_y",
+        "d_q"
+      ],
+      "locator": "第 5 页引理 2.3，第 7 页式 (12)–(14)，第 8 页式 (22)–(24)",
+      "conditions": "$u$ 在三维全空间，$\\lambda_q=2^q$，$d_q=\\lambda_q^{1/3}\\|\\Delta_q u\\|_3$ 有界。$q$ 从 $-1$ 起，其余位置补零。",
+      "cue": "要控制 $\\|\\delta_yu\\|_3^2$，同时保留截止尺度 $Q$ 附近的频带信息。",
+      "steps": [
+        "每个低频块用沿线段积分与 Bernstein 得 $\\|\\delta_y\\Delta_q u\\|_3\\lesssim |y|\\lambda_q\\|\\Delta_q u\\|_3$。高频块用平移等距给出 $2\\|\\Delta_q u\\|_3$。",
+        "用 Littlewood–Paley 平方函数与 $L^{3/2}$ 三角不等式，把总范数平方控制为各块范数平方之和的常数倍。",
+        "设 $K(n)=2^{-4n/3}$ 当 $n\\ge0$，$K(n)=2^{2n/3}$ 当 $n<0$。写 $A_Q=\\sum_q K(Q-q)d_q^2$。"
+      ],
+      "result": "$\\|\\delta_yu\\|_3^2\\lesssim(\\lambda_Q^{4/3}|y|^2+\\lambda_Q^{-2/3})A_Q$，其中两端权重均可求和。",
+      "boundary": "分块后在 $L^3$ 中没有逐块正交等式。若改用低于二的指数，要重新选择求和不等式。",
+      "tip": "处理平移差时把频带分成两组。低频用微积分基本定理与 Bernstein 换出 $|y|2^q$，高频只用平移等距。对 $L^3$ 可用平方函数再求和。写成加权卷积时核的自变量是 $Q-q$，检查两侧权重都向远处衰减。",
+      "next": [
+        "CCFS-04"
+      ]
+    },
+    {
+      "id": "CCFS-04",
+      "title": "核的二阶矩抵消滤波梯度的尺度增长",
+      "tags": [
+        "能量通量",
+        "临界指数",
+        "Onsager",
+        "energy flux",
+        "critical exponent",
+        "commutator estimate",
+        "mollifier",
+        "S_Q",
+        "1/3",
+        "2/3"
+      ],
+      "locator": "第 7 页命题 3.2 式 (15)，第 8 页式 (21)–(24) 及其后两项估计",
+      "conditions": "三维无散速度，光滑低通核 $h_Q$ 是固定 Schwartz 核按 $2^{-Q}$ 量级伸缩所得。记 $\\lambda=2^Q$，$A_Q=(K*d^2)(Q)$，$K,d$ 见式 (12)–(14)。",
+      "cue": "能量通量包含二次交换子和一个滤波梯度，需要解释临界指数为何恰为三分之一。",
+      "steps": [
+        "把平移差平方上界 $(\\lambda^{4/3}|y|^2+\\lambda^{-2/3})A_Q$ 对 $|h_Q|$ 积分。因 $\\int|y|^2|h_Q(y)|\\,dy\\lesssim\\lambda^{-2}$，二次增量项的 $L^{3/2}$ 范数至多 $C\\lambda^{-2/3}A_Q$。",
+        "高频余项也满足 $\\|u-S_Q u\\|_3^2\\lesssim\\lambda^{-2/3}A_Q$。低频逐块求导得 $\\|\\nabla S_Q u\\|_3\\lesssim\\lambda^{2/3}A_Q^{1/2}$。",
+        "应用 Hölder 配对 $L^{3/2}$ 与 $L^3$，尺度因子完全抵消。"
+      ],
+      "result": "$|\\Pi_Q|\\lesssim A_Q^{3/2}$。三份正则性恰抵消一次空间求导。",
+      "boundary": "尺度幂相消仅给出一致界。临界点要证明通量趋零，还需高频系数衰减。",
+      "tip": "计算 Onsager 临界通量时，二次速度增量与低通核的二阶矩带来 $2^{-2Q/3}$，滤波梯度成本为 $2^{2Q/3}$。用 $L^{3/2}$ 和 $L^3$ 配对后幂次抵消，只留下局部频带系数。此时还要检查高频尾部，单靠幂次抵消无法证明守恒。",
+      "next": [
+        "CCFS-05",
+        "CCFS-07"
+      ]
+    },
+    {
+      "id": "CCFS-05",
+      "title": "从临界 Besov 尾项衰减推出通量消失",
+      "tags": [
+        "临界 Besov",
+        "高频尾项",
+        "Onsager",
+        "能量守恒",
+        "energy conservation",
+        "dyadic shells",
+        "energy flux",
+        "c_0",
+        "d_q",
+        "B^{1/3}"
+      ],
+      "locator": "第 7 页命题 3.2 式 (12)–(17) 及定理 3.3 第一部分",
+      "conditions": "有界序列 $d_q=2^{q/3}\\|\\Delta_q u\\|_3$ 满足 $d_q\\to0$，非负核 $K\\in\\ell^1(\\mathbb Z)$，且 $|\\Pi_Q|\\lesssim[(K*d^2)(Q)]^{3/2}$。",
+      "cue": "估计在临界指数上没有任何剩余的负幂，但还保留逐频系数。",
+      "steps": [
+        "把卷积写成 $\\sum_n K(n)d_{Q-n}^2$，负于最低频的系数补零。",
+        "给定误差，先选 $M$ 使 $|n|>M$ 部分被 $\\|d\\|_\\infty^2\\sum_{|n|>M}K(n)$ 控制到足够小。",
+        "固定 $M$ 再令 $Q\\to\\infty$。有限个剩余项各自趋零，因此卷积趋零。"
+      ],
+      "result": "逐时得到 $\\Pi_Q\\to0$。任意有限可和指数的临界 Besov 条件 $B^{1/3}_{3,r}$，$1\\le r<\\infty$，均给出所需尾项衰减。",
+      "boundary": "$B^{1/3}_{3,\\infty}$ 只给有界性。此论证失效本身也不能推出某个 Euler 弱解一定耗散能量。",
+      "tip": "临界指数没有剩余尺度衰减时，保留各频带系数。若它们有界且趋零，与可求和核的卷积仍趋零。证明时先用统一上界截去核的远尾，再让固定窗口内的系数趋零。仅知临界 Besov 上确界有限，缺少这一步的消失条件。",
+      "next": [
+        "CCFS-07"
+      ]
+    },
+    {
+      "id": "CCFS-06",
+      "title": "按 Bernstein 的尺度代价转换 Sobolev 与 Besov 指数",
+      "tags": [
+        "Sobolev 嵌入",
+        "Besov 嵌入",
+        "频率局部化",
+        "Bernstein inequality",
+        "Sobolev embedding",
+        "Besov spaces",
+        "H^{5/6}",
+        "B^{1/3}",
+        "Littlewood-Paley"
+      ],
+      "locator": "第 5 页引理 2.3、推论 2.4，第 6 页式 (8)，第 7 页式 (17) 之后的包含关系",
+      "conditions": "三维非齐次 Littlewood–Paley 分解，$1\\le a\\le b<\\infty$，同一个频带求和指数。应用时 $u\\in H^{5/6}(\\mathbb R^3)$。",
+      "cue": "已知 $L^2$ 型 Sobolev 正则性，目标需要三次乘积对应的 $L^3$ 型临界 Besov 范数。",
+      "steps": [
+        "频带从 $L^a$ 升至 $L^b$ 的成本是 $2^{3q(1/a-1/b)}$，把这部分从光滑指数中扣除。",
+        "取 $a=2,b=3$，损失 $1/2$ 阶，故 $2^{q/3}\\|\\Delta_q u\\|_3\\lesssim2^{5q/6}\\|\\Delta_q u\\|_2$。",
+        "以 $\\ell^2$ 求和，结合 $H^{5/6}=B^{5/6}_{2,2}$，得到 $B^{1/3}_{3,2}$ 控制及高频系数趋零。"
+      ],
+      "result": "这是由式 (8) 从首项到末项的直接推导。若另有 $L^3_t$ 可积性，可接能量守恒判据。",
+      "boundary": "空间嵌入不改善时间可积性。更换维度要同步修改尺度代价，非齐次分解保留最低频块。",
+      "tip": "把 Sobolev 正则性转为 Besov 条件时，逐频使用 Bernstein，升高空间可积指数要扣除 $d(1/a-1/b)$ 阶。三维从二升至三损失半阶，故 $H^{5/6}$ 可控制 $B^{1/3}_{3,2}$。保留平方求和还能得到尾项趋零，时间指数另行检查。",
+      "next": [
+        "CCFS-05",
+        "CCFS-07"
+      ]
+    },
+    {
+      "id": "CCFS-07",
+      "title": "先对通量做时间支配收敛，再恢复端点动能",
+      "tags": [
+        "支配收敛",
+        "控制收敛",
+        "能量守恒",
+        "弱连续",
+        "Euler weak solution",
+        "dominated convergence",
+        "energy conservation",
+        "Onsager",
+        "L^3_t",
+        "C_w"
+      ],
+      "locator": "第 6 页定义 3.1 与式 (11)，第 7 页式 (15)–(17) 及定理 3.3",
+      "conditions": "Euler 弱解 $u\\in C_w([0,T];L^2)\\cap L^3(0,T;B^{1/3}_{3,c(\\mathbb N)})$，后一个空间按式 (17) 要求归一化频带系数趋零。",
+      "cue": "已知几乎处处时间的截断通量趋零，要推出任意时刻的动能相同。",
+      "steps": [
+        "设 $M(t)=\\sup_q 2^{q/3}\\|\\Delta_q u(t)\\|_3$。由卷积核可求和，$|\\Pi_Q(t)|\\lesssim M(t)^3$，右端在时间上可积。",
+        "用支配收敛得到 $\\int_0^T|\\Pi_Q|\\,dt\\to0$，因此所有截断动能差一致趋零。",
+        "对每个固定 $t$，弱连续代表给出 $u(t)\\in L^2$，空间低频截断满足 $S_Q u(t)\\to u(t)$ 于 $L^2$。在 $0,t$ 两端分别取极限。"
+      ],
+      "result": "对所有 $t\\in[0,T]$ 有 $\\|u(t)\\|_2^2=\\|u(0)\\|_2^2$。",
+      "boundary": "不能由时间弱连续直接得到范数连续。此处强收敛来自固定时刻的空间逼近。单独的逐时通量衰减也不保证时间积分消失。",
+      "tip": "从逐时通量消失推能量守恒时，先找与截断尺度无关的时间可积上界。通量是三次量，故需要相应空间范数的三次方可积。对通量做支配收敛后，在两个固定时刻用空间低通逼近的强收敛恢复动能，避免把时间弱连续当成强连续。",
+      "next": []
+    }
+  ],
+  "titleKey": "e9ec19c6cd6e70b7b2f25fd2a6aa2aead56891b11b76b70daffc48e53d711656",
+  "anchors": {
+    "引理 2.3": [
+      "CCFS-06",
+      "CCFS-03"
+    ],
+    "推论 2.4": [
+      "CCFS-06"
+    ],
+    "命题 3.2": [
+      "CCFS-04",
+      "CCFS-02",
+      "CCFS-03",
+      "CCFS-05"
+    ],
+    "定理 3.3": [
+      "CCFS-05",
+      "CCFS-07"
+    ]
+  }
+}

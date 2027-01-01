@@ -1,0 +1,51 @@
+% !TeX program = xelatex
+\documentclass[UTF8]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\title{有限样本均值的稳定性与最优性}
+\author{Math Atom}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+研究实数样本的微小改变对平均值的影响。主要结论是均值对最大分量误差具有稳定性，另外给出均值的最小二乘性质。
+\end{abstract}
+\section{两个估计}
+设 $n\ge 1$。对 $a,b\in\mathbb R^n$，记 $\bar a=\frac1n\sum_{i=1}^n a_i$，同样定义 $\bar b$。
+\begin{lemma}[和的绝对值估计]\label{lem:tri}
+对任意实数 $u_1,\ldots,u_n$，有
+\begin{equation}\label{eq:tri}
+\left|\sum_{i=1}^n u_i\right|\le\sum_{i=1}^n |u_i|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+反复使用三角不等式即可。
+\end{proof}
+本文的主定理如下。
+\begin{theorem}[均值的稳定性]\label{thm:main}
+若 $\max_{1\le i\le n}|a_i-b_i|\le\varepsilon$，则 $|\bar a-\bar b|\le\varepsilon$。
+\end{theorem}
+\begin{proof}
+对 $u_i=a_i-b_i$ 应用引理~\ref{lem:tri} 中的式 \eqref{eq:tri}，再使用误差上界，得到
+\begin{equation}\label{eq:stable}
+\begin{aligned}
+|\bar a-\bar b|&=\frac1n\left|\sum_{i=1}^n(a_i-b_i)\right|\\
+&\le\frac1n\sum_{i=1}^n|a_i-b_i|\\
+&\le\frac1n\sum_{i=1}^n\varepsilon\\
+&=\varepsilon .
+\end{aligned}
+\end{equation}
+\end{proof}
+下面的副定理给出均值的另一性质。
+\begin{theorem}[二次误差的极小点]\label{thm:second}
+函数 $F(t)=\sum_{i=1}^n(a_i-t)^2$ 在 $t=\bar a$ 处取得唯一最小值。
+\end{theorem}
+\begin{proof}
+由于 $\sum_{i=1}^n(a_i-\bar a)=0$，展开平方可得
+\begin{equation}
+F(t)=F(\bar a)+n(\bar a-t)^2.
+\end{equation}
+附加项非负，且等于零当且仅当 $t=\bar a$。
+\end{proof}
+\end{document}

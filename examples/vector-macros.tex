@@ -1,0 +1,50 @@
+% Standalone Math Atom example. The two vector shorthands are declared here.
+\documentclass[11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\bmu}{\bm{u}}
+\def\bmd{\boldsymbol{d}}
+\newcommand{\Lnorm}[1]{\left\Vert #1\right\Vert_{L^2}}
+\DeclareMathOperator{\supp}{supp}
+\title{平滑逼近与向量初值}
+\author{Math Atom}
+\begin{document}
+\maketitle
+\begin{lemma}[平移与卷积]\label{lem:conv}
+设 $f\in L^2(\mathbb T^2)$，$j_\delta$ 为非负的标准光滑核，
+$\int j_\delta=1$ 且 $\supp j_\delta\subset B(0,\delta)$。
+则 $j_\delta*f$ 在 $L^2$ 中收敛到 $f$。
+\end{lemma}
+\begin{proof}
+利用积分三角不等式与平移在 $L^2$ 中的连续性，有
+\begin{equation}\label{eq:bound}
+\Lnorm{j_\delta*f-f}\le\sup_{|h|\le\delta}\Lnorm{f(\cdot-h)-f}\to0.
+\end{equation}
+\end{proof}
+\begin{theorem}[向量初值的光滑逼近]
+设密度 $\rho_0\ge 0$ 和向量场 $\bmu_0,\bmd_0$ 的各分量属于 $L^2(\mathbb T^2)$。
+存在光滑逼近 $(\rho_0^\delta,\bmu_0^\delta,\bmd_0^\delta)$，
+各分量在 $L^2$ 中收敛，且 $\rho_0^\delta\ge\delta$。
+\end{theorem}
+\begin{proof}
+取 $\delta>0$。将每个分量与光滑核 $j_\delta$ 卷积，再给密度加上一个小的正常数，得到
+\begin{equation}\label{eq:smooth}
+\begin{aligned}
+\rho_0^{\delta}&=j_{\delta}*\rho_0+\delta\ge\delta>0,\\
+\bmu_0^{\delta}&=j_{\delta}*\bmu_0,\\
+\bmd_0^{\delta}&=j_{\delta}*\bmd_0.
+\end{aligned}
+\end{equation}
+于是 $(\rho_0^\delta,\bmu_0^\delta,\bmd_0^\delta)\in H^\infty$。
+对每个分量应用引理 \ref{lem:conv} 的式 \eqref{eq:bound}，
+再用 $\Lnorm{\delta}=\delta |\mathbb T^2|^{1/2}$，可得
+\begin{equation}\label{eq:limit}
+\lim_{\delta\rightarrow 0}
+\left(\Lnorm{\rho_0^\delta-\rho_0}
++\Lnorm{\bmu_0^\delta-\bmu_0}
++\Lnorm{\bmd_0^\delta-\bmd_0}\right)=0.
+\end{equation}
+这就证明了所需的强收敛。由式 \eqref{eq:smooth}，逼近密度同时具有正下界。
+\end{proof}
+\end{document}

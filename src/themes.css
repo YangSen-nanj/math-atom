@@ -1,0 +1,204 @@
+/* Local and Qwen share the original Math Atom palette. Use --accent for
+   text on pale surfaces, and --action / --on-action for filled controls. */
+:root {
+  color-scheme: light;
+  --surface: #fff;
+  --panel: var(--surface);
+  --canvas: #f8f9fc;
+  --canvas-dot: #dce0eb;
+  --soft: #f7f7fb;
+  --border: #e3e4ec;
+  --field-border: #d9ddea;
+  --ink: #202335;
+  --text: #41465c;
+  --muted: #565d73;
+  --gray: #63697f;
+
+  --brand: #6846ed;
+  --accent: #694ce6;
+  --accent-hover: #482ab8;
+  --accent-soft: #f1edff;
+  --accent-line: #7656ef;
+  --edge: #a6aec2;
+  --edge-active: #8e75f1;
+  --action: #694ce6;
+  --on-action: white;
+  --action-hover: #5a3bdd;
+  --accent-faint: color-mix(in srgb, var(--accent-soft) 57%, var(--surface));
+  --accent-strong: color-mix(in srgb, var(--accent-line) 10%, var(--accent-soft));
+  --accent-border: color-mix(in srgb, var(--accent-line) 26%, var(--surface));
+  --accent-ring: color-mix(in srgb, var(--accent-line) 11%, transparent);
+  --selection: color-mix(in srgb, var(--accent-line) 23%, transparent);
+  --shadow: 0 2px 4px #1722350a, 0 1px 2px #17223506;
+
+  --complete: #117047;
+  --complete-bg: #e5f8eb;
+  --complete-border: #89cba8;
+  --lemma: #235ebc;
+  --lemma-bg: #ebf3ff;
+  --proposition: #0d715e;
+  --proposition-bg: #e3f7f2;
+  --reference: #895614;
+  --reference-bg: #fff1d9;
+  --reference-line: #d6a051;
+  --branch-line: #159a89;
+  --linked-line: #18a884;
+
+  /* Compatibility for optional components using the original token names. */
+  --purple: var(--accent);
+  --purple-light: var(--accent-soft);
+}
+
+:root[data-theme='deepseek'] {
+  --canvas: #f1f7ff;
+  --canvas-dot: #ccdef5;
+  --soft: #f3f8ff;
+  --border: #dce7f6;
+  --field-border: #cbdcf2;
+  --ink: #162943;
+  --text: #314863;
+  --muted: #495e7a;
+  --gray: #566b86;
+
+  --brand: #267edb;
+  --accent: #155eb1;
+  --accent-hover: #0c4486;
+  --accent-soft: #e1efff;
+  --accent-line: #418eec;
+  --edge: #9bb9db;
+  --edge-active: #408ada;
+  --action: #b9dcff;
+  --on-action: #103e77;
+  --action-hover: #a3d1ff;
+  --lemma: #18588f;
+  --lemma-bg: #e5f5ff;
+}
+
+:root[data-theme='kimi'] {
+  --panel: #fafbfc;
+  --canvas: #f0f1f3;
+  --canvas-dot: #d4d7dc;
+  --soft: #eff1f4;
+  --border: #dfe2e6;
+  --field-border: #d4d7dd;
+  --ink: #25272c;
+  --text: #393e46;
+  --muted: #50555f;
+  --gray: #606671;
+
+  --brand: #303641;
+  --accent: #314056;
+  --accent-hover: #151d28;
+  --accent-soft: #e2efff;
+  --accent-line: #567ca8;
+  --edge: #a5aab3;
+  --edge-active: #618ab8;
+  --action: #333841;
+  --action-hover: #1c2027;
+  --lemma: #444b56;
+  --lemma-bg: #eef0f4;
+  --proposition: #3e535d;
+  --proposition-bg: #e9f1f2;
+}
+
+:root[data-theme='glm'] {
+  --canvas: #f7f9fd;
+  --canvas-dot: #d5dded;
+  --soft: #f2f5fb;
+  --border: #dee4ef;
+  --field-border: #cdd7ea;
+  --ink: #101e3b;
+  --text: #273956;
+  --muted: #455575;
+  --gray: #576784;
+
+  --brand: #102e82;
+  --accent: #15398b;
+  --accent-hover: #072060;
+  --accent-soft: #e7eeff;
+  --accent-line: #193f9a;
+  --edge: #9daecc;
+  --edge-active: #2b50a3;
+  --action: #102e82;
+  --action-hover: #0a215e;
+  --lemma: #274f8f;
+  --lemma-bg: #eef4ff;
+}
+
+:root[data-theme='openai'] {
+  --canvas: #fff;
+  --canvas-dot: #e5e5e5;
+  --soft: #f6f6f6;
+  --border: #e5e5e5;
+  --field-border: #d5d5d5;
+  --ink: #101010;
+  --text: #343434;
+  --muted: #525252;
+  --gray: #646464;
+
+  --brand: #111;
+  --accent: #111;
+  --accent-hover: #000;
+  --accent-soft: #efefef;
+  --accent-line: #1b1b1b;
+  --edge: #a0a0a0;
+  --edge-active: #282828;
+  --action: #151515;
+  --action-hover: #333;
+  --lemma: #424242;
+  --lemma-bg: #f3f3f3;
+  --proposition: #252525;
+  --proposition-bg: #eee;
+  --reference: #414141;
+  --reference-bg: #eee;
+  --reference-line: #858585;
+  --branch-line: #565656;
+  --linked-line: #242424;
+  --shadow: 0 1px 2px #00000006;
+}
+
+:root[data-theme='doubao'] {
+  --surface: #fffefa;
+  --panel: #fffdf6;
+  --canvas: #f7f2e8;
+  --canvas-dot: #dfd6c4;
+  --soft: #f6f2e9;
+  --border: #e8e1d3;
+  --field-border: #ded6c7;
+  --ink: #242e38;
+  --text: #404852;
+  --muted: #565d65;
+  --gray: #616366;
+
+  --brand: #327da9;
+  --accent: #185c87;
+  --accent-hover: #103e61;
+  --accent-soft: #e0f2fe;
+  --accent-line: #4191be;
+  --edge: #9eb2bb;
+  --edge-active: #488db6;
+  --action: #b2def8;
+  --on-action: #123f5c;
+  --action-hover: #9ad0ef;
+  --lemma: #315d7c;
+  --lemma-bg: #ebf4f9;
+  --proposition: #366656;
+  --proposition-bg: #e6f4ed;
+}
+
+:root:is([data-theme='openai'], [data-theme='glm']) .badge.main {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+/* The same SVG serves as a favicon and a themeable silhouette. */
+@supports (mask-image: url('/atom.svg')) or (-webkit-mask-image: url('/atom.svg')) {
+  .brand img,
+  .reading-sign img {
+    object-fit: none;
+    object-position: -100vw 0;
+    background-color: var(--brand);
+    -webkit-mask: url('/atom.svg') center / contain no-repeat;
+    mask: url('/atom.svg') center / contain no-repeat;
+  }
+}

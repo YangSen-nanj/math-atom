@@ -1,0 +1,59 @@
+% !TeX program = pdflatex
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=5.85in,top=0.98in,bottom=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How large can the variance be?},pdfauthor={Math Atom}}
+\title{How large can the variance be?}
+\author{Math Atom}
+\date{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.64em}
+\linespread{1.07}
+\pagestyle{empty}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+Suppose a measuring device records only values in a fixed interval. How much
+can the readings vary if all we know is the width of that interval? We first
+keep the mean in view and then let it vary.
+
+We begin with the endpoint estimate. Let $a<b$ and let $x_1,\ldots,x_n$ be
+$n\ge 1$ real numbers in $[a,b]$ with mean $m$. Their variance satisfies
+\begin{equation}\label{eq:endpoint}
+  V=\frac{1}{n}\sum_{i=1}^n(x_i-m)^2 \le (b-m)(m-a).
+\end{equation}
+Equality holds exactly when every reading is an endpoint.
+
+To prove the estimate, observe that $(b-x_i)(x_i-a)\ge 0$ for each $i$.
+Expanding and averaging these products gives
+\begin{equation}
+  \frac{1}{n}\sum_{i=1}^n (b-x_i)(x_i-a)
+  = (a+b)m-ab-\frac{1}{n}\sum_{i=1}^n x_i^2.
+\end{equation}
+Since the mean square is $V+m^2$, the right side equals $(b-m)(m-a)-V$.
+The average on the left vanishes precisely when each product vanishes,
+which proves the equality condition.
+
+Our main result is the sharp range bound. For any finite nonempty sample
+in $[a,b]$ with $a<b$, the variance is at most $(b-a)^2/4$. Equality holds
+if and only if half the readings equal $a$ and half equal $b$.
+
+To prove this bound, apply the endpoint estimate \eqref{eq:endpoint} and
+complete the square in the mean. Writing $c=(a+b)/2$ for the midpoint
+and $h=(b-a)/2$ for the half-width, we obtain
+\begin{equation}
+  \begin{aligned}
+    V &\le (b-m)(m-a) \\
+      &= h^2-(m-c)^2 \\
+      &\le h^2.
+  \end{aligned}
+\end{equation}
+The last inequality is an equality exactly when the mean is the midpoint.
+By the equality condition in \eqref{eq:endpoint}, all readings must also
+lie at the endpoints. These two conditions together force equal counts at
+$a$ and $b$. Conversely, equal counts at the endpoints give equality in both
+steps. The two readings $a,b$ already attain the bound.
+\end{document}

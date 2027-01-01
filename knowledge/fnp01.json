@@ -1,0 +1,349 @@
+{
+  "source": "Feireisl、Novotný 与 Petzeltová (2001) · 等熵可压缩流的全局弱解",
+  "citation": "Eduard Feireisl, Antonín Novotný and Hana Petzeltová. On the Existence of Globally Defined Weak Solutions to the Navier–Stokes Equations. Journal of Mathematical Fluid Mechanics 3 (2001), 358–392.",
+  "cards": [
+    {
+      "id": "FNP01-01",
+      "title": "用动量修正项抵消人工密度扩散产生的交叉项",
+      "tags": [
+        "人工扩散",
+        "人工黏性",
+        "动能恒等式",
+        "人工压力",
+        "Galerkin",
+        "artificial viscosity",
+        "artificial pressure",
+        "energy balance",
+        "density diffusion"
+      ],
+      "locator": "第 361–362 页式 (1.11)–(1.13)、(2.1)–(2.4)，第 365 页式 (2.15)",
+      "conditions": "可压缩系统的光滑正密度近似，$\\partial_t\\rho+\\operatorname{div}(\\rho u)=\\varepsilon\\Delta\\rho$。有界区域内速度零边值，密度满足齐次 Neumann 条件。$P(z)=az^\\gamma+\\delta z^\\beta$，两指数大于一，系数为正。",
+      "cue": "动量方程左侧出现额外的 $\\varepsilon\\nabla\\rho\\cdot\\nabla u_i$，需要解释其符号和来源。",
+      "steps": [
+        "用 $u$ 测试守恒形式的动量方程。时间项和对流项积分后等于动能导数加 $\\tfrac12\\int |u|^2[\\partial_t\\rho+\\operatorname{div}(\\rho u)]$。",
+        "代入扩散方程并分部积分，余项变成 $-\\varepsilon\\sum_i\\int u_i\\nabla\\rho\\cdot\\nabla u_i$，正好与动量修正项相消。",
+        "取 $H(z)=az^\\gamma/(\\gamma-1)+\\delta z^\\beta/(\\beta-1)$，则 $zH^\\prime-H=P$。用 $H^\\prime(\\rho)$ 乘连续性方程，内能式中的压力功与动能式抵消。"
+      ],
+      "result": "总能量 $\\int(\\rho |u|^2/2+H(\\rho))$ 除黏性耗散外还给出非负项 $\\varepsilon\\int H^{\\prime\\prime}(\\rho)|\\nabla\\rho|^2$。",
+      "boundary": "边界通量必须消失或另估。带 $\\varepsilon$ 的耗散一般不给出与 $\\varepsilon$ 无关的密度梯度界。",
+      "tip": "近似连续性方程加入人工扩散时，先重做动能恒等式，保留乘以半个速度平方的质量方程余项。将扩散分部积分即可反推动量修正项的符号。再用内能与压力的关系检查压力功相消，剩下的密度梯度项应带小参数且非负，可作为额外耗散。",
+      "next": [
+        "FNP01-02"
+      ]
+    },
+    {
+      "id": "FNP01-02",
+      "title": "用零均值密度构造 Bogovskii 测试，给压力多乘一次密度",
+      "tags": [
+        "Bogovskii",
+        "Bogovskiĭ",
+        "散度方程",
+        "密度高阶可积性",
+        "零均值",
+        "压力估计",
+        "inverse divergence",
+        "higher integrability",
+        "vanishing viscosity"
+      ],
+      "locator": "第 370–372 页第 3.1–3.2 节、式 (3.1)–(3.3)、引理 3.1",
+      "conditions": "三维有界光滑域，固定 $\\delta>0$，$\\beta>\\max\\{4,\\gamma\\}$。含人工扩散的近似解满足式 (2.29)–(2.33) 的能量界、无滑移和密度零法向导数。",
+      "cue": "压力 $P(\\rho)=a\\rho^\\gamma+\\delta\\rho^\\beta$ 的能量界只有 $L^1$，需要不依赖人工扩散系数 $\\varepsilon$ 的更高可积性。",
+      "steps": [
+        "质量守恒使 $m=|\\Omega|^{-1}\\int_\\Omega\\rho$ 不随时间变化。取 $\\varphi=\\psi(t)\\mathcal B[\\rho-m]$，其中 $\\mathcal B$ 是零边值散度右逆，$\\psi$ 为非负时间截断。",
+        "压力项给出 $\\int\\psi P(\\rho)\\rho$ 和可由能量控制的平均项。由 $\\|\\nabla\\mathcal B[f]\\|_p\\lesssim\\|f\\|_p$，对流项可用 $\\int_0^T\\|\\rho\\|_3^2\\|u\\|_6^2\\,dt$ 控制。",
+        "用连续性方程替换测试函数中的 $\\rho_t$。对零法向通量 $g$ 使用 $\\|\\mathcal B[\\operatorname{div}g]\\|_p\\lesssim\\|g\\|_p$，分别取 $g=\\rho u$ 和 $g=\\nabla\\rho$。",
+        "用 $\\sqrt\\varepsilon\\nabla\\rho$ 的平方可积界处理扩散项。$\\beta>3$ 给出 $\\mathcal B[\\rho-m]$ 的空间有界性，故时间截断项只需要 $\\|\\psi^\\prime\\|_1$ 一致有界。"
+      ],
+      "result": "$\\int_0^T\\int_\\Omega(a\\rho^{\\gamma+1}+\\delta\\rho^{\\beta+1})\\le C(\\delta)$，常数对 $\\varepsilon$ 一致。",
+      "boundary": "这一步依赖固定的人工压力。去掉 $\\delta$ 时，高次密度界可能恶化，应改用较低幂的重整化密度测试。",
+      "tip": "有界域上给压力多乘一次密度，先减去守恒的平均密度，再取零边值散度右逆作测试。时间导数通过连续性方程变成通量的散度，此处用散度右逆对散度型数据的估计，避免多求一阶导数。最后注明常数是否依赖人工压力系数。",
+      "next": [
+        "FNP01-04",
+        "FNP01-06"
+      ]
+    },
+    {
+      "id": "FNP01-03",
+      "title": "把反对称的二阶 Riesz 乘积改写成两组散度旋度配对",
+      "tags": [
+        "补偿紧性",
+        "交换子",
+        "散度旋度引理",
+        "双 Riesz 变换",
+        "Div-Curl Lemma",
+        "compensated compactness",
+        "Riesz transforms",
+        "commutator",
+        "effective viscous flux"
+      ],
+      "locator": "第 375 页式 (3.15)，第 377–379 页式 (3.20)–(3.22)、引理 3.4",
+      "conditions": "在 $\\mathbb R^3$ 上，$v_n\\rightharpoonup v$ 于 $L^p$，$w_n\\rightharpoonup w$ 于 $L^q$，$1<p,q<\\infty$ 且 $1/r=1/p+1/q<1$。记 $R_{ij}=\\partial_i\\partial_j\\Delta^{-1}$。",
+      "cue": "两个弱收敛因子组成差 $v_nR_{ij}w_n-w_nR_{ij}v_n$，分开看任一乘积都缺少强收敛。",
+      "steps": [
+        "固定 $i,j$，令 $V_n=v_ne_i$，$W_n=w_ne_j$，$Q=\\nabla\\Delta^{-1}\\operatorname{div}$，$P=I-Q$。因 $R_{ij}=R_{ji}$，原差为 $V_n\\cdot QW_n-W_n\\cdot QV_n$。",
+        "把两个向量各拆成 $P$ 和 $Q$ 两部分，$QV_n\\cdot QW_n$ 精确抵消，留下 $PV_n\\cdot QW_n-PW_n\\cdot QV_n$。",
+        "$P$ 输出无散场，$Q$ 输出无旋场。对两组乘积分别用 Div–Curl 引理得分布收敛，再由奇异积分有界性和 Hölder 给出的 $L^r$ 一致界升级为弱收敛。"
+      ],
+      "result": "整个差在 $L^r$ 中弱收敛到 $vR_{ij}w-wR_{ij}v$。在有界域若 $r>6/5$，还可借紧嵌入得到空间 $H^{-1}$ 强收敛。",
+      "boundary": "此处是空间结论。要得到时空负范数强收敛，还需逐时弱收敛与时间控制。端点 $r=1$ 不在该弱收敛论证内。",
+      "tip": "看到两个弱收敛量与同一二阶 Riesz 算子交叉相减时，先保留差的整体结构。把标量嵌入坐标向量，用梯度投影和无散投影展开，两个梯度部分的内积相消。剩下两项分别满足散度旋度引理，再检查乘积指数是否大于一。",
+      "next": [
+        "FNP01-07"
+      ]
+    },
+    {
+      "id": "FNP01-04",
+      "title": "用对数熵给出乘积极限上界，再以 Minty 方法识别压力",
+      "tags": [
+        "压力弱极限",
+        "密度强收敛",
+        "对数熵",
+        "有效黏性通量",
+        "Minty trick",
+        "pressure identification",
+        "effective viscous flux",
+        "monotonicity",
+        "renormalized continuity equation"
+      ],
+      "locator": "第 374–375 页式 (3.14)，第 379–381 页式 (3.24)–(3.25)、第 3.5 节与命题 3.1",
+      "conditions": "固定 $\\delta>0$，$\\varepsilon\\to0$，人工压力指数充分大。$P(z)=az^\\gamma+\\delta z^\\beta$，$P(\\rho_\\varepsilon)\\rightharpoonup p$。有有效黏性通量的乘积极限、相同初值和终点密度弱收敛，极限连续性方程可重整化。",
+      "cue": "需要识别 $p$，但 $P(\\rho_\\varepsilon)\\rho_\\varepsilon$ 是两个弱收敛量的乘积。",
+      "steps": [
+        "以 $b(z)=z\\log z$ 作重整化，利用 $zb^\\prime-b=z$。极限方程给出熵等式，近似方程因凸性及扩散给出熵不等式，零点可先正则化。",
+        "由终点熵弱下半连续性，$\\limsup\\int\\rho_\\varepsilon\\operatorname{div}u_\\varepsilon\\le\\int\\rho\\operatorname{div}u$。配合 $P-(\\lambda+2\\mu)\\operatorname{div}u$ 的乘积极限，控制压力乘积的上极限。",
+        "取内部截断 $0\\le\\chi_m\\uparrow1$。固定 $m$，以 $\\chi_n\\ge\\chi_m$ 测试通量，先取 $\\varepsilon\\to0$ 的上极限，再令 $n\\to\\infty$，得 $\\limsup\\int\\chi_m P(\\rho_\\varepsilon)\\rho_\\varepsilon\\le\\int p\\rho$。",
+        "在 $\\int\\chi_m(P(\\rho_\\varepsilon)-P(v))(\\rho_\\varepsilon-v)\\ge0$ 中用上述上界，交叉项用弱收敛。最后令 $m\\to\\infty$，得 $\\int(p-P(v))(\\rho-v)\\ge0$。",
+        "把幂律在负半轴作连续单调延拓，取 $v=\\rho\\pm h\\phi$，$\\phi$ 光滑有界，除以 $h>0$ 后令 $h\\downarrow0$。"
+      ],
+      "result": "两向测试给出 $p=P(\\rho)$。单调延拓只用于比较函数取负值的情形，真实密度保持非负。",
+      "boundary": "仅有压力单调性还不够。必须先建立乘积上界，并说明扩展到全域时边界层误差可控。去人工压力阶段未必能直接用 $\\rho\\operatorname{div}u$。",
+      "tip": "用 Minty 方法识别压力之前，先找到压力乘积上极限的方向。对数熵将密度乘速度散度改写成初末熵差，凸性使末端熵给出所需上界。通过有效黏性通量转回压力乘积，再作双向扰动。真空附近须保证比较函数落在压力定义域内。",
+      "next": [
+        "FNP01-07",
+        "FNP01-10"
+      ]
+    },
+    {
+      "id": "FNP01-05",
+      "title": "在真空附近先逼近加权动量，保持初始动能一致有界",
+      "tags": [
+        "初值逼近",
+        "真空",
+        "加权动量",
+        "有限能量初值",
+        "vacuum",
+        "initial momentum",
+        "approximate initial data",
+        "finite energy",
+        "kinetic energy"
+      ],
+      "locator": "第 360 页式 (1.10)，第 381–382 页式 (4.1)–(4.4)",
+      "conditions": "有界域上 $\\rho_0\\ge0$ 属于 $L^\\gamma$，$\\gamma>1$。初始动量 $q$ 在真空集为零，$|q|^2/\\rho_0$ 在非真空集可积。需构造严格正密度及光滑动量。",
+      "cue": "分别平滑初始动量和密度可能导致 $|q_\\delta|^2/\\rho_{0,\\delta}$ 在低密度区失控。",
+      "steps": [
+        "选光滑近似 $\\delta\\le\\rho_{0,\\delta}\\le\\delta^{-1/\\beta}$，满足零法向导数并在 $L^\\gamma$ 强收敛到 $\\rho_0$。上截断保证 $\\delta\\rho_{0,\\delta}^{\\beta}\\le1$。",
+        "令 $h=q/\\sqrt{\\rho_0}$，真空处定义为零。由有限动能知 $h\\in L^2$，选光滑 $h_\\delta$ 使 $\\|h_\\delta-h\\|_2<\\delta$。",
+        "取 $q_\\delta=h_\\delta\\sqrt{\\rho_{0,\\delta}}$，于是 $\\int |q_\\delta|^2/\\rho_{0,\\delta}=\\|h_\\delta\\|_2^2$。",
+        "由 $|\\sqrt x-\\sqrt y|^2\\le|x-y|$ 得平方根在 $L^2$ 强收敛，配合 $h_\\delta$ 的 $L^2$ 强收敛恢复动量。"
+      ],
+      "result": "$q_\\delta\\to q$ 于 $L^1$，近似初始总能量对 $\\delta$ 一致有界。",
+      "boundary": "这里控制的是加权速度，不能推出 $q/\\rho_0$ 在真空附近有界。上截断单独只保证人工压力初始能量有界。",
+      "tip": "有真空时，把初始动量写成密度平方根与一个平方可积向量的乘积。在真空集上将后者补零，平滑这个向量后乘回近似密度平方根。这样加权动能直接等于平滑向量的平方范数，动量收敛也只需分别检查两个因子在平方可积空间中的收敛。",
+      "next": [
+        "FNP01-06",
+        "FNP01-10"
+      ]
+    },
+    {
+      "id": "FNP01-06",
+      "title": "用低幂密度测试得到与人工压力系数无关的可积性增益",
+      "tags": [
+        "密度高阶可积性",
+        "人工压力极限",
+        "低幂测试",
+        "绝热指数",
+        "Bogovskii",
+        "higher integrability",
+        "adiabatic exponent",
+        "artificial pressure",
+        "renormalized solutions"
+      ],
+      "locator": "第 382–385 页第 4.1 节、式 (4.5)–(4.7)、引理 4.1 与式 (4.10)",
+      "conditions": "三维有界光滑域上的无滑移近似解，人工扩散已去除，$\\gamma>3/2$。$\\rho_\\delta$ 在 $L^\\infty_tL^\\gamma_x$、$u_\\delta$ 在 $L^2_tH^1_0$ 及总能量对 $\\delta$ 一致有界，连续性方程可重整化。",
+      "cue": "希望证明 $\\delta\\rho_\\delta^\\beta\\to0$，能量却只给出一致的 $L^1$ 界。",
+      "steps": [
+        "用有界光滑函数 $b$ 逼近 $z^\\theta$。先空间平滑重整化方程，再用 $\\psi\\mathcal B[b(\\rho_\\delta)-(b(\\rho_\\delta))_\\Omega]$ 的平滑版本测试动量方程，括号下标表示空间平均。",
+        "对流项的空间 Hölder 条件为 $1/\\gamma+2/6+\\theta/\\gamma\\le1$，其中两份速度由 $L^2_tL^6_x$ 提供。因此需要 $\\theta\\le 2\\gamma/3-1$。",
+        "取充分条件 $0<\\theta<\\min\\{\\gamma/3,2\\gamma/3-1\\}$，则时间截断项可用 $W^{1,\\gamma/\\theta}\\hookrightarrow L^\\infty$。重整化源项和输运散度分别用式 (3.1)、(3.2)，再去平滑与截断。",
+        "压力贡献给出 $\\int(a\\rho_\\delta^{\\gamma+\\theta}+\\delta\\rho_\\delta^{\\beta+\\theta})\\le C$。对第二项用 Hölder 分离出 $\\delta$ 的正幂。"
+      ],
+      "result": "在有限时空柱上 $\\|\\delta\\rho_\\delta^\\beta\\|_1\\lesssim\\delta^{\\theta/(\\beta+\\theta)}\\to0$。物理压力则在某个高于一的指数上一致有界。",
+      "boundary": "这里只选一组足够小的正指数。$\\gamma=3/2$ 时本配对不再留下正增益。物理压力的弱极限仍需另行识别。",
+      "tip": "人工压力前有小系数并不足以保证它消失。先从对流项的空间 Hölder 配对倒推可乘的密度小幂，两份速度各占六分之一。通过重整化与散度右逆取得额外可积性，再插值提取小系数的正幂。三维的绝热指数门槛正出现在这一步。",
+      "next": [
+        "FNP01-07"
+      ]
+    },
+    {
+      "id": "FNP01-07",
+      "title": "用截断密度的梯度势提取有效黏性通量",
+      "tags": [
+        "有效黏性通量",
+        "有效粘性通量",
+        "截断密度",
+        "压力振荡",
+        "effective viscous flux",
+        "truncated density",
+        "inverse Laplacian",
+        "weak continuity",
+        "Riesz transforms"
+      ],
+      "locator": "第 361 页式 (1.15)，第 374–375 页式 (3.12)–(3.15)，第 385–387 页式 (4.13)–(4.17)、引理 4.2",
+      "conditions": "取命题 3.1 的三维近似解，$\\gamma>3/2$，人工压力在 $L^1$ 趋零，动量和截断密度有式 (4.9)、(4.15) 的逐时弱收敛。设 $T_k(z)=kT(z/k)$，$T$ 光滑凹，在 $z\\le1$ 等于 $z$，在 $z\\ge3$ 等于二。",
+      "cue": "压力和速度散度都只弱收敛，且密度未必平方可积，无法直接测试完整密度。",
+      "steps": [
+        "固定 $k$，记 $b_\\delta=T_k(\\rho_\\delta)$，上横线表示相应弱极限。将 $b_\\delta$ 零延拓，取 $\\psi(t)\\phi(x)\\nabla\\Delta^{-1}b_\\delta$ 作动量测试，截断紧支撑在内部。",
+        "势的散度等于 $b_\\delta$。分部积分后，剪切项贡献 $\\mu\\operatorname{div}u_\\delta$，与原有的 $(\\lambda+\\mu)\\operatorname{div}u_\\delta$ 合并，保留截断导数产生的余项。",
+        "用截断连续性方程处理时间导数。输运与对流合并成反对称的二阶 Riesz 乘积，用引理 3.4 及负范数紧嵌入与弱收敛速度配对。",
+        "固定 $k$ 时 $b_\\delta$ 有界，人工压力乘积趋零。与极限方程用 $\\overline{T_k(\\rho)}$ 的梯度势测试所得等式比较。"
+      ],
+      "result": "记 $F_\\delta=a\\rho_\\delta^\\gamma-(\\lambda+2\\mu)\\operatorname{div}u_\\delta$，则 $F_\\delta b_\\delta\\to(a\\overline{\\rho^\\gamma}-(\\lambda+2\\mu)\\operatorname{div}u)\\overline{T_k(\\rho)}$ 于分布意义。",
+      "boundary": "上横线指弱极限，不能提前写成极限密度的函数。本文采用压力减黏性项的符号，若换定义需把整个通量反号。",
+      "tip": "密度不足以和散度直接相乘时，固定截断高度，用截断密度的梯度势测试动量方程。压力项借势的散度还原截断密度，两部分黏性合并成有效通量。先证明这个组合乘积的弱连续性，保留非线性弱极限上的横线，最后才送截断高度趋于无穷。",
+      "next": [
+        "FNP01-03",
+        "FNP01-08",
+        "FNP01-10"
+      ]
+    },
+    {
+      "id": "FNP01-08",
+      "title": "用压力单调性把通量缺陷变成截断密度振荡界",
+      "tags": [
+        "振荡缺陷",
+        "密度振荡",
+        "压力单调性",
+        "截断函数",
+        "oscillation defect",
+        "amplitude of oscillations",
+        "monotone pressure",
+        "effective viscous flux",
+        "concave truncation"
+      ],
+      "locator": "第 387–388 页第 4.4 节、引理 4.3、式 (4.18)–(4.19)",
+      "conditions": "有限时空区域上 $\\rho_\\delta\\ge0$，$\\gamma>3/2$，$a>0$，$\\lambda+2\\mu>0$。有引理 4.2 的截断通量恒等式和 $\\operatorname{div}u_\\delta$ 的一致 $L^2$ 界。$T_k$ 为递增凹截断，斜率在零和一之间。",
+      "cue": "需要对所有截断高度统一控制 $T_k(\\rho_\\delta)-T_k(\\rho)$，但尚不能证明它趋零。",
+      "steps": [
+        "对 $x,y\\ge0$，$|x^\\gamma-y^\\gamma|\\ge|x-y|^\\gamma$，故 $(x^\\gamma-y^\\gamma)(T_k(x)-T_k(y))\\ge|T_k(x)-T_k(y)|^{\\gamma+1}$。",
+        "记 $X_k=\\limsup_{\\delta\\to0}\\|T_k(\\rho_\\delta)-T_k(\\rho)\\|_{\\gamma+1}$。由凸性 $\\overline{\\rho^\\gamma}\\ge\\rho^\\gamma$、凹性 $\\overline{T_k(\\rho)}\\le T_k(\\rho)$，压力乘积的积分缺陷至少为 $aX_k^{\\gamma+1}$。",
+        "由截断通量恒等式把缺陷换成速度散度与截断密度的乘积缺陷。加减 $T_k(\\rho)$，再由 Cauchy–Schwarz 和弱下半连续性得上界 $C\\limsup_{\\delta\\to0}\\|T_k(\\rho_\\delta)-T_k(\\rho)\\|_2$。",
+        "有限测度上 $\\gamma+1>2$，于是 $aX_k^{\\gamma+1}\\le CX_k$，从而 $X_k$ 与 $k$ 无关地有界。"
+      ],
+      "result": "截断密度的振荡在 $L^{\\gamma+1}$ 中一致可控，提供了高于二的插值端点。",
+      "boundary": "一致有界不意味着振荡趋零，也不能据此断言原密度列在 $L^{\\gamma+1}$ 一致有界。两次极限的顺序不可随意交换。",
+      "tip": "估计截断密度振荡时，压力的凸性与截断的凹性给出恰好相反的 Jensen 偏差，使压力乘积缺陷控制振荡的高次幂。再由有效通量把它换成散度缺陷，后者只含振荡的一次幂。两端比较得到与截断高度无关的界，供后续插值使用。",
+      "next": [
+        "FNP01-09",
+        "FNP01-10"
+      ]
+    },
+    {
+      "id": "FNP01-09",
+      "title": "在重整化导数的支撑上消除高密度尾项",
+      "tags": [
+        "重整化连续性方程",
+        "振荡缺陷",
+        "截断误差",
+        "高密度尾部",
+        "renormalized solutions",
+        "renormalization",
+        "oscillation defect",
+        "continuity equation",
+        "DiPerna-Lions"
+      ],
+      "locator": "第 385 页式 (4.14)–(4.15)，第 388–389 页引理 4.4、式 (4.20)–(4.27)",
+      "conditions": "极限密度可能不在 $L^2$。已得截断方程、$\\rho_\\delta$ 的一致 $L^\\gamma$ 界、引理 4.3 的 $L^{\\gamma+1}$ 振荡界及速度散度的 $L^2$ 界。$b\\in C^1$ 且 $b^\\prime(z)=0$ 对 $z\\ge M$ 成立。",
+      "cue": "不能直接对低可积性的极限密度套用链式法则，截断方程却留下未识别的乘积源项。",
+      "steps": [
+        "固定 $k$，令 $U_k=\\overline{T_k(\\rho)}$。先空间平滑其方程，乘 $b^\\prime$ 后去平滑。余项为 $b^\\prime(U_k)\\overline{D_k(\\rho)\\operatorname{div}u}$，其中 $D_k(z)=T_k(z)-zT_k^\\prime(z)$。",
+        "只需估计 $E_k=\\{U_k\\le M\\}$ 上的余项。因 $0\\le D_k(z)\\le z\\mathbf{1}_{\\{z>k\\}}$，$\\|D_k(\\rho_\\delta)\\|_1\\lesssim k^{1-\\gamma}$。",
+        "在 $E_k$ 上用 $D_k(\\rho_\\delta)\\le T_k(\\rho_\\delta)$，再加减 $T_k(\\rho)$ 与 $U_k$。由振荡界、弱下半连续性和 $U_k\\le M$，其 $L^{\\gamma+1}(E_k)$ 范数的上极限一致有界。",
+        "在 $L^1$ 与 $L^{\\gamma+1}$ 间插值得 $L^2(E_k)$ 上极限随 $k$ 趋零。与速度散度配对，余项消失。由截断尾估计 $U_k\\to\\rho$ 于每个 $1\\le p<\\gamma$ 的 $L^p$。"
+      ],
+      "result": "极限满足 $\\partial_t b(\\rho)+\\operatorname{div}(b(\\rho)u)+(\\rho b^\\prime(\\rho)-b(\\rho))\\operatorname{div}u=0$。",
+      "boundary": "低密度区域由截断量的弱极限 $U_k$ 定义，不能直接换成 $\\{\\rho_\\delta\\le M\\}$。重整化导数的支撑限制是局部高阶界成立的关键。",
+      "tip": "恢复重整化方程时，先固定截断高度，在有界的截断弱极限上实施链式法则。利用重整化导数的支撑，把余项限制在截断弱极限有界的区域。全域低阶尾量趋零，局部高阶振荡有界，插值到二次幂后即可与散度配对并证明乘积趋零。",
+      "next": [
+        "FNP01-10"
+      ]
+    },
+    {
+      "id": "FNP01-10",
+      "title": "反求截断熵，使重整化方程与通量恒等式使用同一截断",
+      "tags": [
+        "密度强收敛",
+        "截断熵",
+        "对数熵",
+        "严格凸性",
+        "strong convergence of density",
+        "truncated entropy",
+        "strict convexity",
+        "renormalized solutions",
+        "effective viscous flux"
+      ],
+      "locator": "第 390–391 页第 4.6 节、式 (4.28)–(4.33)",
+      "conditions": "近似与极限连续性方程均可重整化，初始密度强收敛，无滑移边界。已知式 (4.15) 中 $T_k$ 的逐时弱收敛、截断有效通量恒等式、压力单调性以及引理 4.3 的振荡界。",
+      "cue": "通量恒等式中出现 $T_k(\\rho)\\operatorname{div}u$，直接取 $\\rho\\log\\rho$ 却会出现未截断的密度。",
+      "steps": [
+        "要求 $zL_k^\\prime(z)-L_k(z)=T_k(z)$。由 $(L_k/z)^\\prime=T_k/z^2$，取 $L_k=z\\log z$ 于 $0<z\\le k$，上方接 $z\\log k+z\\int_k^z T_k(s)s^{-2}\\,ds$，并令 $L_k(0)=0$。",
+        "$T_k$ 在大值区为常数，故 $L_k$ 最终仿射。分离线性部分并对零点作平滑逼近，即可在两套重整化方程中使用同一个 $L_k$。再由式 (4.29) 取子列，得到式 (4.31) 中 $L_k$ 的逐时弱收敛。",
+        "两式相减并积分，去掉边界截断。由通量恒等式与压力单调性，时刻 $t$ 的积分熵缺陷介于零与 $\\int_0^t\\!\\int (T_k(\\rho)-\\overline{T_k(\\rho)})\\operatorname{div}u$ 之间。",
+        "括号内的差由密度尾估计在 $L^1$ 趋零，由振荡界在 $L^{\\gamma+1}$ 有界。插值至 $L^2$ 消除右端，令 $k\\to\\infty$ 恢复对数熵。"
+      ],
+      "result": "$\\overline{\\rho\\log\\rho}=\\rho\\log\\rho$。严格凸性排除密度振荡，再由一致可积性得 $\\rho_\\delta\\to\\rho$ 于时空 $L^1$。",
+      "boundary": "固定截断下的熵在高密度区是仿射的，不能凭它推出强收敛。须先取得完整严格凸熵的等号，并控制初始熵和边界通量。",
+      "tip": "需要哪一种密度乘散度，就从重整化方程中反求相应的熵函数。先解一阶方程使散度系数恰好等于通量公式里的截断，比较两套熵平衡，再靠振荡界插值去掉截断。最后由完整对数熵的严格凸性排除振荡，结合一致可积性得到密度强收敛。",
+      "next": []
+    }
+  ],
+  "titleKey": "fb5004751f4f5301d2c14b95f32b097f6802b2cf35c821d8d10a608e7ff04d62",
+  "anchors": {
+    "定理 1.1": [
+      "FNP01-10",
+      "FNP01-06",
+      "FNP01-05"
+    ],
+    "引理 2.3": [
+      "FNP01-01"
+    ],
+    "命题 2.1": [
+      "FNP01-01"
+    ],
+    "引理 3.1": [
+      "FNP01-02"
+    ],
+    "引理 3.2": [
+      "FNP01-03",
+      "FNP01-04"
+    ],
+    "引理 3.4": [
+      "FNP01-03"
+    ],
+    "命题 3.1": [
+      "FNP01-04",
+      "FNP01-03"
+    ],
+    "引理 4.1": [
+      "FNP01-06"
+    ],
+    "引理 4.2": [
+      "FNP01-07"
+    ],
+    "引理 4.3": [
+      "FNP01-08"
+    ],
+    "引理 4.4": [
+      "FNP01-09"
+    ]
+  }
+}

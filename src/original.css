@@ -1,0 +1,289 @@
+.original-reader {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template: 'tools tools' auto 'hint hint' auto 'page ask' minmax(0, 1fr) / minmax(0, 1fr) auto;
+  background: var(--canvas);
+}
+.original-toolbar {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.original-toolbar button {
+  min-width: 32px;
+  min-height: 32px;
+  font-weight: 600;
+  border-radius: 7px;
+}
+.original-toolbar button:enabled:hover {
+  color: var(--accent);
+  background: var(--soft);
+}
+.original-filename {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--muted);
+  max-width: min(25vw, 320px);
+}
+.original-toolbar .original-back {
+  flex: none;
+  padding: 0 8px;
+  color: var(--accent);
+}
+.original-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+}
+.original-controls span {
+  color: var(--muted);
+  margin-inline: 4px;
+}
+.original-controls i {
+  height: 18px;
+  width: 1px;
+  background: var(--border);
+  margin: 0 9px;
+}
+.original-controls .original-page {
+  width: 46px;
+  height: 29px;
+  border-radius: 6px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  text-align: center;
+  font-weight: 650;
+}
+.original-page:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.original-controls .original-scale {
+  width: 54px;
+  font-size: 12px;
+}
+.original-toolbar button[aria-pressed='true'],
+.original-toolbar .pdf-crop-toggle {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.original-toolbar .pdf-crop-toggle {
+  flex: none;
+  padding: 0 13px;
+  min-height: 34px;
+}
+.original-toolbar .pdf-crop-toggle:enabled:hover {
+  background: var(--accent-strong);
+}
+.original-toolbar .pdf-crop-toggle[aria-pressed='true'] {
+  color: var(--on-action);
+  background: var(--action);
+}
+.original-tip {
+  font-size: 12px;
+  color: var(--gray);
+}
+.original-reader > .pdf-crop-hint {
+  grid-area: hint;
+  padding: 6px 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  text-align: center;
+}
+.original-body {
+  container-type: size;
+  grid-area: page;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+}
+.original-body .pdf-scroll {
+  overflow: visible;
+  background: none;
+}
+.original-body .pdf-msg {
+  text-align: center;
+}
+.original-body .pdf-layer,
+.original-tex {
+  margin-inline: auto;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 3px 16px #1f30420d;
+}
+.original-body .pdf-layer {
+  background: white;
+}
+.original-body.fit .pdf-layer {
+  max-width: 100%;
+}
+.original-body.fit .pdf-layer canvas {
+  width: auto;
+  max-width: 100%;
+  max-height: 100cqh;
+}
+.original-body .pdf-crop-overlay {
+  box-shadow: inset 0 0 0 2px var(--accent-line);
+}
+.original-body .pdf-crop-box {
+  outline-color: var(--accent-line);
+}
+.original-body ::highlight(question-source),
+.original-body ::selection {
+  background: var(--selection);
+}
+.original-tex {
+  max-width: 1060px;
+  position: relative;
+  background: var(--surface);
+  border-radius: 7px;
+}
+.original-code {
+  margin: 0;
+  padding: 23px 29px 28px 0;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  line-height: 1.8;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  user-select: text;
+  -webkit-user-select: text;
+  font-variant-ligatures: none;
+}
+.original-code [data-source-line] {
+  position: relative;
+  display: block;
+  padding-left: 5.4em;
+  min-height: 1.8em;
+}
+.original-code [data-source-line]::before {
+  content: attr(data-source-line);
+  position: absolute;
+  user-select: none;
+  -webkit-user-select: none;
+  text-align: right;
+  inset: 0 auto 0 0;
+  font-size: 0.8em;
+  line-height: 2.25;
+  width: 4.2em;
+  padding-right: 0.8em;
+  border-right: 1px solid var(--border);
+  color: var(--gray);
+}
+.original-code [data-source-line]:hover {
+  background: var(--soft);
+}
+.original-reader > .ask-log {
+  grid-area: tools;
+  align-self: center;
+  justify-self: end;
+  margin-right: 18px;
+  z-index: 1;
+}
+.original-reader:has(> .ask-log) .original-toolbar {
+  padding-right: 112px;
+}
+@media (min-width: 821px) {
+  .original-reader > .ask-panel {
+    grid-area: ask;
+    position: relative;
+    inset: auto;
+    width: clamp(335px, 31vw, 460px);
+    max-height: 100%;
+    border-radius: 0;
+    border: none;
+    border-left: 1px solid var(--border);
+    box-shadow: none;
+  }
+}
+@media (max-width: 1130px) {
+  .original-tip {
+    display: none;
+  }
+}
+@media (max-width: 890px) {
+  .original-filename {
+    display: none;
+  }
+  .original-toolbar {
+    gap: 5px;
+    padding: 8px;
+  }
+  .original-reader > .ask-log {
+    margin-right: 8px;
+  }
+}
+@media (max-width: 740px) {
+  .original-toolbar {
+    flex-wrap: wrap;
+  }
+  .original-controls {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
+  .original-toolbar .pdf-crop-toggle {
+    margin-left: auto;
+    padding-inline: 10px;
+  }
+  .original-reader:has(> .ask-log) .original-toolbar {
+    padding-right: 8px;
+  }
+  .original-reader:has(> .ask-log) .pdf-crop-toggle {
+    margin-right: 78px;
+  }
+  .original-reader > .ask-log {
+    margin-top: 11px;
+    align-self: start;
+  }
+  .original-controls i {
+    margin-inline: 2px;
+  }
+  .original-controls .original-page {
+    font-size: 16px;
+  }
+  .original-body {
+    padding: 9px;
+  }
+  .original-code {
+    padding: 14px 8px 20px 0;
+  }
+  .original-code [data-source-line] {
+    padding-left: 3.9em;
+  }
+  .original-code [data-source-line]::before {
+    width: 3.2em;
+    padding-right: 0.4em;
+  }
+}
+@media (max-width: 365px) {
+  .original-toolbar button {
+    min-width: 28px;
+    padding-inline: 3px;
+  }
+  .original-controls {
+    gap: 1px;
+    font-size: 12px;
+  }
+  .original-controls .original-scale {
+    width: 43px;
+  }
+}

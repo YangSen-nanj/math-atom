@@ -1,0 +1,24 @@
+.cache-switch {
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cache-switch:hover {background: var(--soft);color:var(--accent)}
+.cache-line {
+  display:flex; align-items:center; gap:12px; padding:14px 12px;
+  margin:14px 0; background:var(--soft); border:1px solid var(--border); border-radius:12px;
+  font-size:14px;
+}
+.cache-line > svg {color:var(--accent)}
+.cache-line div {flex:1}
+.cache-line small {margin:3px 0 0}
+.cache-line button {font-size:12px; gap:4px}
+.restore-row {margin:10px 0; font-size:13px; color:#05775f}
+.restore-row button {padding:9px 12px; width:100%; overflow-wrap:anywhere; color:#05775f; background:#e9f8f2; border-radius:9px}
+@media(max-width:1000px){.cache-switch span{display:none}}
+@media(max-width:550px){.cache-switch{display:none}.cache-line{padding:11px;gap:6px}.cache-line > svg{display:none}}
+

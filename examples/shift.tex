@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+\documentclass[UTF8]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\title{零和向量的平移恒等式}
+\author{Math Atom}
+\date{}
+\begin{document}
+\maketitle
+\begin{lemma}[交叉项求和]\label{lem:cross}
+设 $u_1,\ldots,u_n,c\in\mathbb R$ 且 $\sum_{i=1}^n u_i=0$，则 $\sum_{i=1}^n 2cu_i=0$。
+\end{lemma}
+\begin{proof}
+由分配律得 $\sum_{i=1}^n 2cu_i=2c\sum_{i=1}^n u_i=0$。
+\end{proof}
+\begin{theorem}[平移恒等式]\label{thm:main}
+设 $u_1,\ldots,u_n\in\mathbb R$ 且 $\sum_{i=1}^n u_i=0$，则对任意 $c\in\mathbb R$，
+\[
+\sum_{i=1}^n(u_i+c)^2=\sum_{i=1}^n u_i^2+nc^2.
+\]
+\end{theorem}
+\begin{proof}
+展开平方，并应用引理~\ref{lem:cross} 消去交叉项，得到
+\begin{equation}
+\begin{aligned}
+\sum_{i=1}^n(u_i+c)^2
+&=\sum_{i=1}^n u_i^2+\sum_{i=1}^n 2cu_i+\sum_{i=1}^n c^2\\
+&=\sum_{i=1}^n u_i^2+nc^2.
+\end{aligned}
+\end{equation}
+\end{proof}
+\end{document}
