@@ -1,5 +1,13 @@
 # Math Atom
 
+## 📥 下载与使用
+
+无需安装开发环境，下载后解压即可使用。
+
+- 🌐 [下载网页版（Windows / macOS / Linux）](网页版下载链接)
+- 🪟 [下载 Windows 桌面版](Windows版下载链接)
+- 📦 [查看全部发布版本](全部版本链接)
+
 **从主定理出发，沿着证明读论文。**
 
 简体中文 · [English](README.en.md) · [使用与开发手册](docs/guide.zh-CN.md) · [示例论文](examples/)
