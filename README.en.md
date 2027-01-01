@@ -6,9 +6,9 @@
 
 No development environment or installation required. Simply download, unzip, and start exploring.
 
-- 🌐 [Download the Web Version (Windows / macOS / Linux)](WEB_DOWNLOAD_URL)
-- 🪟 [Download the Windows Desktop App](WINDOWS_DOWNLOAD_URL)
-- 📦 [View All Releases](ALL_RELEASES_URL)
+- 🌐 [Download the Web Version (Windows / macOS / Linux)](https://github.com/YangSen-nanj/math-atom/releases/download/campus-v0.9.2/Math-Atom-Campus-v0.9.2.html.zip)
+- 🪟 [Download the Windows Desktop App](https://github.com/YangSen-nanj/math-atom/releases/download/campus-v0.9.2/Math-Atom-Campus-v0.9.2-Windows-x64.zip)
+
 
 
 [简体中文](README.md) · English · [Examples](examples/) · [User and developer guide in Chinese](docs/guide.zh-CN.md)
