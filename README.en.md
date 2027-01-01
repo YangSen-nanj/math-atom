@@ -100,6 +100,11 @@ Use a single TeX file or a PDF with selectable text. Scans need OCR first. The p
 
 Implicit assumptions, ambiguous citations, and complex formulas can be misread. Verify the graph and explanations against the original paper.
 
+## Important Notice
+- Currently, this version is suitable for analyzing mathematics papers in areas such as PDE, algebraic number theory, and graph theory/combinatorics, where the connections between theorems and lemmas are clearly defined. It is not suitable for papers that emphasize experimental data, charts, or other information that provides key proof details or serves as part of the proof process.
+- For papers that are lengthy due to complex logical processes (over 50 pages), it is recommended to use models with stronger mathematical reasoning capabilities and longer context windows, such as gpt-5.6 sol, etc.
+- Interpreting mathematics papers is a relatively difficult task for current (2026-12) AI models, so the speed and accuracy of the results depend heavily on the model's capabilities. In the case of PDE theory, using the deepseekv4pro model on a paper of about 30 pages with relatively complex logical derivations, the first generation of the dependency graph and conclusion excerpts typically takes 4-6 minutes.
+
 ## Development
 
 The frontend uses React, TypeScript, Vite, KaTeX, and PDF.js. The backend uses Python and FastAPI. The experimental [MAKB library](knowledge/) is separate from the v0.9.0 reading workflow.
