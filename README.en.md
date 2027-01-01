@@ -2,6 +2,15 @@
 
 **Read a paper backwards from its main theorem.**
 
+## 📥 Download & Get Started
+
+No development environment or installation required. Simply download, unzip, and start exploring.
+
+- 🌐 [Download the Web Version (Windows / macOS / Linux)](WEB_DOWNLOAD_URL)
+- 🪟 [Download the Windows Desktop App](WINDOWS_DOWNLOAD_URL)
+- 📦 [View All Releases](ALL_RELEASES_URL)
+
+
 [简体中文](README.md) · English · [Examples](examples/) · [User and developer guide in Chinese](docs/guide.zh-CN.md)
 
 When a proof says “by Lemmas 2.3 and 2.4,” how do the two estimates fit together? Math Atom turns a PDF or LaTeX paper into an interactive graph of the results its proofs rely on. Follow a dependency, jump to a cited equation, or ask an AI model about the few lines where you got stuck.
